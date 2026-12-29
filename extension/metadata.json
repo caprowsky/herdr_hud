@@ -1,0 +1,8 @@
+{
+  "uuid": "herdr-hud@herdr.local",
+  "name": "Herdr HUD",
+  "description": "Barra sottile che mostra lo stato degli agenti di Herdr App.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.herdr-hud",
+  "version-name": "0.1.0"
+}

@@ -3,11 +3,11 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 export class FakeHerdr {
-    constructor(reply) {
+    constructor(reply, dir = GLib.dir_make_tmp('herdr-hud-XXXXXX')) {
         this.reply = reply;       // testo da inviare, oppure null per non rispondere
         this.requests = [];
         this.connections = 0;
-        this.dir = GLib.dir_make_tmp('herdr-hud-XXXXXX');
+        this.dir = dir;
         this.path = GLib.build_filenamev([this.dir, 'herdr-app.sock']);
         this._open = [];
         this._service = new Gio.SocketService();
