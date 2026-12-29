@@ -1,0 +1,2 @@
+{"uuid": "herdr-hud-helper@herdr.local", "name": "Herdr HUD test helper",
+ "description": "Solo per la sessione di prova: abilita Eval su D-Bus.", "shell-version": ["50"]}

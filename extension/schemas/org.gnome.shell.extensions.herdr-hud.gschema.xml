@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.herdr-hud" path="/org/gnome/shell/extensions/herdr-hud/">
+    <key name="monitor" type="s">
+      <default>''</default>
+      <summary>Connettore del monitor; vuoto = monitor principale</summary>
+    </key>
+    <key name="position" type="d">
+      <range min="0" max="1"/>
+      <default>0.5</default>
+      <summary>Posizione orizzontale: 0 a sinistra, 1 a destra</summary>
+    </key>
+    <key name="full-width" type="b">
+      <default>false</default>
+      <summary>Occupa tutta la larghezza del monitor</summary>
+    </key>
+    <key name="opacity" type="i">
+      <range min="20" max="100"/>
+      <default>55</default>
+      <summary>Opacità dello sfondo, in percentuale</summary>
+    </key>
+    <key name="indicators" type="as">
+      <default>['agents', 'working', 'subagents', 'blocked', 'wait', 'done', 'tokens']</default>
+      <summary>Indicatori visibili</summary>
+    </key>
+  </schema>
+</schemalist>
