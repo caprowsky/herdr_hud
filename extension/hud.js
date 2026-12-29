@@ -2,10 +2,12 @@
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import {WaitTracker} from './activity.js';
 import {Bar} from './bar.js';
 import {HerdrClient, HerdrPoller} from './herdrClient.js';
 import {indicators} from './model.js';
 import {chooseMonitor, fractionFor, monitorAt, place} from './placement.js';
+import {TranscriptReader} from './transcripts.js';
 import {WindowTracker} from './windowTracker.js';
 
 /** Connettori (per esempio "HDMI-1") nell'ordine degli indici dei monitor. */
@@ -33,8 +35,10 @@ export class Hud {
         // Sopra le finestre, ma sotto notifiche, menu e pannello.
         Main.layoutManager.uiGroup.set_child_above_sibling(this._bar, global.window_group);
 
+        this._waits = new WaitTracker();
+        this._transcripts = new TranscriptReader();
         this._poller = new HerdrPoller(new HerdrClient(), summary => {
-            this._summary = summary;
+            this._summary = summary && this._enrich(summary);
             this._render();
             this._updateVisibility();
         });
@@ -68,7 +72,28 @@ export class Hud {
         Main.overview.disconnectObject(this);
         St.ThemeContext.get_for_stage(global.stage).disconnectObject(this);
         this._poller.stop();
+        this._transcripts.stop();
         this._windows.destroy();
+    }
+
+    /** Aggiunge ai conteggi di Herdr le attese e l'attività di Claude Code. */
+    _enrich(summary) {
+        const {tokens, subagents} = this._transcripts.snapshot();
+        return {
+            ...summary,
+            subagents: summary.subagents + subagents,
+            tokens,
+            waitMs: this._waits.update(summary.blockedIds, Date.now()),
+        };
+    }
+
+    /** I transcript si leggono solo se serve a un indicatore visibile. */
+    _updateTranscripts() {
+        const visible = this._settings.get_strv('indicators');
+        if (this._windows.isOpen && ['tokens', 'subagents'].some(key => visible.includes(key)))
+            this._transcripts.start();
+        else
+            this._transcripts.stop();
     }
 
     _render() {
@@ -106,10 +131,12 @@ export class Hud {
     _updateVisibility() {
         if (!this._windows || !this._bar)
             return;
+        this._updateTranscripts();
         if (this._windows.isOpen) {
             this._poller.start();
         } else {
             this._poller.stop();
+            this._waits.reset();
             this._summary = undefined;
         }
         this._bar.visible = this._windows.isOpen &&

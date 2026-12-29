@@ -8,8 +8,11 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 const INDICATORS = [
     ['agents', 'Agenti', 'Totale degli agenti aperti'],
     ['working', 'Al lavoro', 'Stanno lavorando'],
+    ['subagents', 'Subagenti', 'Subagenti attivi, di Herdr e di Claude Code'],
     ['blocked', 'Per te', 'Aspettano una tua risposta o autorizzazione'],
+    ['wait', 'Attesa più lunga', 'Accanto a «Per te», da un minuto in su'],
     ['done', 'Finiti', 'Hanno finito e non li hai ancora guardati'],
+    ['tokens', 'Token al secondo', 'Claude Code: media dell\'ultimo minuto e andamento degli ultimi 4'],
     ['idle', 'In pausa', 'Fermi, già visti'],
     ['spaces', 'Spazi', 'Numero di spazi aperti'],
 ];

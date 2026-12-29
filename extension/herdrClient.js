@@ -2,22 +2,10 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
+import {call} from './async.js';
 import {parseResponse} from './model.js';
 
 const REQUEST = '{"ls": true}\n';
-
-/** Trasforma una coppia `*_async` / `*_finish` in una promessa, senza modificare i prototipi. */
-function call(object, method, finish, ...args) {
-    return new Promise((resolve, reject) => {
-        object[method](...args, (source, result) => {
-            try {
-                resolve(source[finish](result));
-            } catch (error) {
-                reject(error);
-            }
-        });
-    });
-}
 
 export function socketPath(configDir = GLib.get_user_config_dir(), home = GLib.getenv('HERDR_APP_HOME')) {
     return GLib.build_filenamev([home || GLib.build_filenamev([configDir, 'herdr-app']), 'herdr-app.sock']);

@@ -11,6 +11,9 @@ herdr_hud/
 │   ├── metadata.json
 │   ├── extension.js    avvio e arresto
 │   ├── herdrClient.js  lettura del socket
+│   ├── transcripts.js  lettura dei transcript di Claude Code
+│   ├── activity.js     token, sparkline e attese, senza dipendenze da GNOME
+│   ├── async.js        promesse per le chiamate asincrone di Gio
 │   ├── model.js        dal JSON ai conteggi, senza dipendenze da GNOME
 │   ├── hud.js          unisce dati, finestre, preferenze e barra
 │   ├── windowTracker.js  finestre di Herdr App
@@ -37,10 +40,12 @@ herdr_hud/
 - [x] **4. Preferenze.** Finestra con le opzioni del paragrafo 5 delle specifiche.
 - [ ] **5. Installazione.** `install.sh`, attivazione, logout e login, prova nella sessione vera insieme a dash-to-panel.
   *Fatto quando* passano tutti i requisiti e, dopo dieci cicli di attivazione e disattivazione, il log non riporta errori.
+- [x] **6. Indicatori geek (0.2.0).** Token al secondo con sparkline, attesa più lunga, subagenti.
+  *Fatto quando* passano i test dei moduli e la sessione di prova, anche con dash-to-panel.
 
 ## Prove
 
-- **Automatiche**: `model.js`, `placement.js` e `herdrClient.js` con `gjs`, usando un socket finto. Copertura minima dell'80% su questi moduli.
+- **Automatiche**: `model.js`, `placement.js`, `herdrClient.js`, `activity.js` e `transcripts.js` con `gjs`, usando un socket e transcript finti. Copertura minima dell'80% su questi moduli.
 - **Sessione separata**: `tests/session/run.sh [cartella screenshot]` avvia GNOME Shell headless con HOME, bus e socket propri, due monitor virtuali e finestre finte, e verifica R1-R9. Con `DASH_TO_PANEL=1` carica anche una copia di dash-to-panel. Le due varianti vanno lanciate una dopo l'altra: insieme sovraccaricano la macchina e i tempi saltano. Per una prova a mano c'è `gnome-shell --devkit` (pacchetto `mutter-dev-bin`).
 - **Manuali**: due monitor, finestra massimizzata, minimizzata e su un altro spazio di lavoro, schermo intero, blocco e sblocco dello schermo.
 

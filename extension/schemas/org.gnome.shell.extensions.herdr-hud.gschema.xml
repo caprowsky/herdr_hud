@@ -20,7 +20,7 @@
       <summary>Opacità dello sfondo, in percentuale</summary>
     </key>
     <key name="indicators" type="as">
-      <default>['agents', 'working', 'blocked', 'done']</default>
+      <default>['agents', 'working', 'subagents', 'blocked', 'wait', 'done', 'tokens']</default>
       <summary>Indicatori visibili</summary>
     </key>
   </schema>

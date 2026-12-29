@@ -25,6 +25,17 @@ const reply = (...statuses) => `${JSON.stringify({spaces: [{tabs: [{
     terminals: statuses.map(status => ({terminal: 't', app: status && 'claude-code', status}))}]}]})}\n`;
 const herdr = new FakeHerdr(reply('working', 'blocked', 'blocked', 'done', null), GLib.getenv('HERDR_APP_HOME'));
 
+// Transcript finti: 600 token appena prodotti e un subagente ancora al lavoro.
+const project = `${GLib.get_home_dir()}/.claude/projects/prova`;
+const entry = (id, tokens, stopReason) => `${JSON.stringify({type: 'assistant', timestamp: new Date().toISOString(),
+    message: {id, stop_reason: stopReason, usage: {output_tokens: tokens}}})}\n`;
+GLib.mkdir_with_parents(`${project}/s1/subagents`, 0o700);
+
+function writeTranscripts() {
+    GLib.file_set_contents(`${project}/s1.jsonl`, entry('m1', 540, 'end_turn'));
+    GLib.file_set_contents(`${project}/s1/subagents/agent-a.jsonl`, entry('m2', 60, 'tool_use'));
+}
+
 function shell(code) {
     return new Promise((resolve, reject) => {
         Gio.DBus.session.call('org.gnome.Shell', '/org/gnome/Shell', 'org.gnome.Shell', 'Eval',
@@ -148,6 +159,11 @@ test('R1, R8: compare entro 2 secondi, ma non mentre Herdr è attiva', async () 
 
 test('R6: indicatori', async () => {
     equal(await texts(), ['Herdr', '4 agenti', '● 1 al lavoro', '▲ 2 per te', '✓ 1 finito']);
+    writeTranscripts();
+    await shell(`${HUD}._waits._since.forEach((_, id, map) => map.set(id, Date.now() - 250000)); 1`);
+    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', '4 agenti', '● 1 al lavoro',
+        '▲ 2 per te · 4m', '⑂ 1 subagente', '✓ 1 finito', '⚡ 10 tok/s ▁▁▁▁▁▁▁█'], 9000);
+    await isCentered();
 });
 
 test('R2, R3: 26 px sotto il pannello, senza ridurre la finestra massimizzata', async () => {

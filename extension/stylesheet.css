@@ -20,3 +20,8 @@
 .herdr-hud-unavailable {
     font-style: italic;
 }
+
+.herdr-hud-tokens {
+    color: #7ee0c0;
+    font-feature-settings: "tnum";
+}

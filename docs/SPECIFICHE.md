@@ -45,7 +45,10 @@ La barra copre 26 px della finestra sottostante, e lì i clic vanno al HUD. È i
 | Agenti | Totale degli agenti aperti | tutti i terminali con un agente |
 | Al lavoro | Stanno lavorando | `working` |
 | **Per te** | Fermi in attesa di una tua risposta o autorizzazione | `blocked` |
+| Attesa più lunga | Accanto a «Per te», da un minuto in su: `▲ 1 per te · 4m` | da quando il HUD vede `blocked` |
+| Subagenti | Subagenti attivi | `sub_agents` di Herdr (terminali avviati con `hc run`) più i subagenti di Claude Code |
 | Finiti | Hanno finito e non li hai ancora guardati | `done` |
+| Token al secondo | Token prodotti da Claude Code: media dell'ultimo minuto e andamento degli ultimi 4 | transcript di Claude Code |
 | In pausa | Fermi, già visti; nascosto all'inizio, attivabile | `idle` |
 | Spazi | Numero di spazi aperti; nascosto all'inizio, attivabile | elenco `spaces` |
 
@@ -54,6 +57,9 @@ Gli indicatori a zero si nascondono, tranne il totale. Se Herdr non risponde, la
 ## 5. Funzionamento
 
 - **Dati**: socket locale `~/.config/herdr-app/herdr-app.sock`, richiesta `{"ls": true}`. Risponde con spazi, schede e terminali, ciascuno con `app` e `status`. Lettura ogni 2 secondi, asincrona, con timeout di 1 secondo e mai due richieste insieme.
+- **Transcript**: ogni 5 secondi `find` elenca i file `.jsonl` di `~/.claude/projects` modificati negli ultimi 5 minuti e il HUD ne legge solo le righe nuove, al massimo 1 MB per file. Usa orario, identificativo, token e fine turno; il testo non viene conservato né registrato. Se nessun indicatore visibile ne ha bisogno, la lettura si ferma.
+- **Limiti dei transcript**: contano tutte le sessioni di Claude Code, anche fuori da Herdr, tranne quelle di servizio di claude-mem. I token arrivano a risposta conclusa, quindi la linea può restare piatta durante una risposta lunga. Un subagente interrotto resta contato fino a 5 minuti; uno fermo su un comando più lungo di 5 minuti smette di esserlo.
+- **Attesa**: Herdr non dice da quando un agente è bloccato, quindi il conto riparte se il HUD o Herdr App si riavviano.
 - **Presenza dell'app**: finestra con classe `herdr-app` (`StartupWMClass` di `herdr-app.desktop`). A finestra chiusa la lettura si ferma, anche se gli agenti restano vivi in `herdr-core`.
 - **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva non c'è una finestra a schermo intero sul monitor della barra e la panoramica attività è chiusa.
 - **Overlay**: elemento disegnato dalla Shell, senza riservare spazio sullo schermo.
@@ -69,7 +75,7 @@ Gli indicatori a zero si nascondono, tranne il totale. Se Herdr non risponde, la
 
 ## 7. Fuori dalla prima versione
 
-Elenco degli agenti al passaggio del mouse, clic su un singolo agente, consumi, PR e ticket di Cockpit, suoni e notifiche.
+Elenco degli agenti al passaggio del mouse, clic su un singolo agente, costi, PR e ticket di Cockpit, suoni e notifiche.
 
 ## 8. Decisioni confermate il 29/12/2026
 
