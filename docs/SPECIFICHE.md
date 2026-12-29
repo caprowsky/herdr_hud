@@ -1,6 +1,6 @@
 # Herdr HUD: specifiche
 
-Stato: specifiche scritte il 29/12/2026, sviluppo non iniziato.
+Stato: specifiche scritte il 29/12/2026, sviluppo in corso: vedi [PIANO.md](PIANO.md).
 Soluzione scelta: **ipotesi A, estensione di GNOME Shell**.
 
 ## 1. Obiettivo
@@ -55,7 +55,7 @@ Gli indicatori a zero si nascondono, tranne il totale. Se Herdr non risponde, la
 
 - **Dati**: socket locale `~/.config/herdr-app/herdr-app.sock`, richiesta `{"ls": true}`. Risponde con spazi, schede e terminali, ciascuno con `app` e `status`. Lettura ogni 2 secondi, asincrona, con timeout di 1 secondo e mai due richieste insieme.
 - **Presenza dell'app**: finestra con classe `herdr-app` (`StartupWMClass` di `herdr-app.desktop`). A finestra chiusa la lettura si ferma, anche se gli agenti restano vivi in `herdr-core`.
-- **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva e non c'è una finestra a schermo intero sul monitor della barra.
+- **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva non c'è una finestra a schermo intero sul monitor della barra e la panoramica attività è chiusa.
 - **Overlay**: elemento disegnato dalla Shell, senza riservare spazio sullo schermo.
 - **Clic**: la Shell attiva la finestra esistente. Il HUD non avvia una seconda copia dell'app.
 - **Preferenze**: monitor, posizione orizzontale, larghezza, opacità, indicatori visibili.
