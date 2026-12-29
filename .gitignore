@@ -1,0 +1,13 @@
+# Schemi compilati e pacchetto dell'estensione
+gschemas.compiled
+*.shell-extension.zip
+
+# Copertura dei test
+coverage/
+
+# Impostazioni e file di lavoro locali
+.claude/
+.playwright-cli/
+.playwright-mcp/
+*.log
+*~

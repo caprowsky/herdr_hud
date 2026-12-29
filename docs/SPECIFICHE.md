@@ -1,0 +1,78 @@
+# Herdr HUD: specifiche
+
+Stato: specifiche scritte il 29/12/2026, sviluppo non iniziato.
+Soluzione scelta: **ipotesi A, estensione di GNOME Shell**.
+
+## 1. Obiettivo
+
+Una barra sottile e semitrasparente nella parte alta del monitor, sopra le altre finestre, che dice a colpo d'occhio come stanno gli agenti di Herdr e se c'è qualcosa da fare. Un clic apre Herdr App.
+
+## 2. Requisiti
+
+| # | Requisito | Come si verifica |
+|---|---|---|
+| R1 | È attiva da quando si apre Herdr App a quando la si chiude, salvo R8 e R9 | Apertura e chiusura dell'app, entro 2 secondi |
+| R2 | È una barra sottile, non una pillola | Altezza di 26 px, angoli squadrati in alto, attaccata al bordo inferiore del pannello |
+| R3 | Sta sopra le altre finestre senza spostarle | Con una finestra massimizzata, la sua dimensione non cambia |
+| R4 | È semitrasparente | Lo sfondo si intravede e il testo resta leggibile su sfondi chiari e scuri |
+| R5 | È posizionabile nella parte alta | Si trascina in orizzontale e su un altro monitor; la posizione resta dopo il riavvio |
+| R6 | Mostra gli indicatori del paragrafo 4 | I numeri coincidono con quelli di Herdr App |
+| R7 | Un clic in qualsiasi punto apre Herdr App | Funziona con finestra coperta, minimizzata o in un altro spazio di lavoro |
+| R8 | Si nasconde quando la finestra attiva è Herdr App | Passando da Herdr a un'altra finestra la barra ricompare, e viceversa |
+| R9 | Si nasconde sul monitor con una finestra a schermo intero | Video e presentazione a schermo intero; all'uscita ricompare |
+
+## 3. Aspetto
+
+```
+══════════════════ pannello di Ubuntu (dash-to-panel) ══════════════════
+        │ Herdr   4 agenti   ● 1 al lavoro   ▲ 2 per te   ✓ 1 finito │
+        └────────────────────────────────────────────────────────────┘
+```
+
+- **Posizione iniziale**: al centro, subito sotto il pannello, sul monitor principale.
+- **Larghezza**: segue il contenuto. In alternativa, dalle preferenze, tutta la larghezza del monitor.
+- **Sfondo**: scuro, opacità 55%, che sale al 90% al passaggio del mouse.
+- **Azioni per te**: se il numero è maggiore di zero, l'indicatore diventa ambra. Nessun lampeggio.
+- **Accessibilità**: ogni stato ha simbolo e testo, non solo il colore.
+- **Trascinamento**: parte dopo 8 px di movimento, così non si confonde con il clic.
+
+La barra copre 26 px della finestra sottostante, e lì i clic vanno al HUD. È il motivo per cui la larghezza iniziale segue il contenuto: a tutta larghezza coprirebbe schede e pulsanti delle finestre massimizzate.
+
+## 4. Indicatori
+
+| Indicatore | Significato | Stato in Herdr |
+|---|---|---|
+| Agenti | Totale degli agenti aperti | tutti i terminali con un agente |
+| Al lavoro | Stanno lavorando | `working` |
+| **Per te** | Fermi in attesa di una tua risposta o autorizzazione | `blocked` |
+| Finiti | Hanno finito e non li hai ancora guardati | `done` |
+| In pausa | Fermi, già visti; nascosto all'inizio, attivabile | `idle` |
+| Spazi | Numero di spazi aperti; nascosto all'inizio, attivabile | elenco `spaces` |
+
+Gli indicatori a zero si nascondono, tranne il totale. Se Herdr non risponde, la barra mostra «dati non disponibili» e non lascia a schermo numeri vecchi.
+
+## 5. Funzionamento
+
+- **Dati**: socket locale `~/.config/herdr-app/herdr-app.sock`, richiesta `{"ls": true}`. Risponde con spazi, schede e terminali, ciascuno con `app` e `status`. Lettura ogni 2 secondi, asincrona, con timeout di 1 secondo e mai due richieste insieme.
+- **Presenza dell'app**: finestra con classe `herdr-app` (`StartupWMClass` di `herdr-app.desktop`). A finestra chiusa la lettura si ferma, anche se gli agenti restano vivi in `herdr-core`.
+- **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva e non c'è una finestra a schermo intero sul monitor della barra.
+- **Overlay**: elemento disegnato dalla Shell, senza riservare spazio sullo schermo.
+- **Clic**: la Shell attiva la finestra esistente. Il HUD non avvia una seconda copia dell'app.
+- **Preferenze**: monitor, posizione orizzontale, larghezza, opacità, indicatori visibili.
+
+## 6. Vincoli
+
+- GNOME Shell 50 su Wayland, Ubuntu 26.04. Altre versioni non sono dichiarate compatibili.
+- Il HUD legge soltanto: non invia comandi agli agenti e non modifica i file di Herdr.
+- Tutto resta in locale, senza rete. I nomi di schede e progetti non vengono registrati nei log.
+- Alla disattivazione rimuove elementi grafici, timer e segnali.
+
+## 7. Fuori dalla prima versione
+
+Elenco degli agenti al passaggio del mouse, clic su un singolo agente, consumi, PR e ticket di Cockpit, suoni e notifiche.
+
+## 8. Decisioni confermate il 29/12/2026
+
+1. **Forma**: striscia sottile («a righetta»).
+2. **Herdr in primo piano**: la barra si nasconde mentre si usa Herdr e torna quando si passa a un'altra finestra.
+3. **Schermo intero**: la barra si nasconde sul monitor in cui c'è una finestra a schermo intero.
