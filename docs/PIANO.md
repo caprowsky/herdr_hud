@@ -1,6 +1,6 @@
 # Herdr HUD: piano di sviluppo
 
-Riferimento: [SPECIFICHE.md](SPECIFICHE.md). Fase 0 conclusa il 29/12/2026.
+Riferimento: [SPECIFICHE.md](SPECIFICHE.md). Fasi 0 e 1 concluse il 29/12/2026.
 
 ## Struttura prevista
 
@@ -24,7 +24,7 @@ herdr_hud/
 ## Fasi
 
 - [x] **0. Preparazione.** `git init`, `.gitignore`, primo commit e branch `feat/hud`. Il repository è solo locale: non ha ancora un remoto.
-- [ ] **1. Dati.** Prima i test, poi `model.js` e `herdrClient.js`. Casi: quattro stati, nessun agente, terminale senza agente, JSON non valido, socket assente, timeout.
+- [x] **1. Dati.** Prima i test, poi `model.js` e `herdrClient.js`. Casi: quattro stati, nessun agente, terminale senza agente, JSON non valido, socket assente, timeout.
   *Fatto quando* i conteggi coincidono con `herdr-app ls`.
 - [ ] **2. Barra minima.** Compare e sparisce con Herdr, si nasconde quando Herdr è la finestra attiva o c'è uno schermo intero, mostra gli indicatori, il clic apre l'app.
   *Fatto quando* R1-R4 e R6-R9 passano nella sessione di prova.
