@@ -30,7 +30,7 @@ herdr_hud/
 
 ## Fasi
 
-- [x] **0. Preparazione.** `git init`, `.gitignore`, primo commit e branch `feat/hud`. Il repository è solo locale: non ha ancora un remoto.
+- [x] **0. Preparazione.** `git init`, `.gitignore`, primo commit e branch `feat/hud`. Il repository remoto è su GitHub.
 - [x] **1. Dati.** Prima i test, poi `model.js` e `herdrClient.js`. Casi: quattro stati, nessun agente, terminale senza agente, JSON non valido, socket assente, timeout.
   *Fatto quando* i conteggi coincidono con `herdr-app ls`.
 - [x] **2. Barra minima.** Compare e sparisce con Herdr, si nasconde quando Herdr è la finestra attiva o c'è uno schermo intero, mostra gli indicatori, il clic apre l'app.
