@@ -1,5 +1,7 @@
 # Herdr HUD: specifiche
 
+**Italiano** · [English](SPECIFICHE.en.md)
+
 Stato: specifiche scritte il 29/12/2026, sviluppo in corso: vedi [PIANO.md](PIANO.md).
 Soluzione scelta: **ipotesi A, estensione di GNOME Shell**.
 
@@ -61,7 +63,7 @@ Gli indicatori a zero si nascondono, tranne il totale. Se Herdr non risponde, la
 - **Limiti dei transcript**: contano tutte le sessioni di Claude Code, anche fuori da Herdr, tranne quelle di servizio di claude-mem. I token arrivano a risposta conclusa, quindi la linea può restare piatta durante una risposta lunga. Un subagente interrotto resta contato fino a 5 minuti; uno fermo su un comando più lungo di 5 minuti smette di esserlo.
 - **Attesa**: Herdr non dice da quando un agente è bloccato, quindi il conto riparte se il HUD o Herdr App si riavviano.
 - **Presenza dell'app**: finestra con classe `herdr-app` (`StartupWMClass` di `herdr-app.desktop`). A finestra chiusa la lettura si ferma, anche se gli agenti restano vivi in `herdr-core`.
-- **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva non c'è una finestra a schermo intero sul monitor della barra e la panoramica attività è chiusa.
+- **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva, non c'è una finestra a schermo intero sul monitor della barra e la panoramica attività è chiusa.
 - **Overlay**: elemento disegnato dalla Shell, senza riservare spazio sullo schermo.
 - **Clic**: la Shell attiva la finestra esistente. Il HUD non avvia una seconda copia dell'app.
 - **Preferenze**: monitor, posizione orizzontale, larghezza, opacità, indicatori visibili.
