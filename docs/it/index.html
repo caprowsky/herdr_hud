@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Herdr HUD: vedi quale agente aspetta te">
     <meta property="og:description" content="Una barra sottile per GNOME Shell che mostra come stanno gli agenti di Herdr App e se qualcuno aspetta te.">
-    <meta property="og:image" content="https://caprowsky.github.io/herdr_hud/img/banner.png">
+    <meta property="og:image" content="https://caprowsky.github.io/herdr_hud/img/it/banner.png">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/site.css">
     <script src="../assets/site.js" defer></script>
@@ -25,11 +25,11 @@
     </nav>
     <button class="hud" type="button" title="Trascinami di lato, o fai clic per vedere che cosa si apre">
         <b>Herdr</b>
-        <span data-part="offline" class="off" lang="it" hidden></span>
-        <span data-part="agents" class="extra" lang="it">4 agenti</span>
-        <span data-part="working" lang="it">● 2 al lavoro</span>
-        <span data-part="blocked" class="waiting" lang="it">▲ 1 per te</span>
-        <span data-part="done" lang="it">✓ 1 finito</span>
+        <span data-part="offline" class="off" hidden></span>
+        <span data-part="agents" class="extra">4 agenti</span>
+        <span data-part="working">● 2 al lavoro</span>
+        <span data-part="blocked" class="waiting">▲ 1 per te</span>
+        <span data-part="done">✓ 1 finito</span>
         <span data-part="tokens" class="tokens extra"><span data-part="rate">⚡ 31 tok/s</span><span data-part="spark" class="spark" aria-hidden="true"></span></span>
     </button>
 
@@ -55,19 +55,19 @@
         <p>I conteggi a zero spariscono, quindi la barra si allunga solo quando c’è qualcosa da dire.</p>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../media/status.png">
-                <img src="../media/status.gif" width="860" height="300" alt="La barra mentre le cose cambiano: quattro agenti al lavoro, poi un subagente, poi uno che ha finito, poi uno in attesa, in ambra, con l’attesa che sale a quattro minuti.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="../media/it/status.png">
+                <img src="../media/it/status.gif" width="860" height="300" alt="La barra mentre le cose cambiano: quattro agenti al lavoro, poi un subagente, poi uno che ha finito, poi uno in attesa, in ambra, con l’attesa che sale a quattro minuti.">
             </picture>
         </figure>
         <dl class="legend">
-            <div><dt><span lang="it">4 agenti</span></dt><dd>Agenti aperti in Herdr</dd></div>
-            <div><dt><span lang="it">● 2 al lavoro</span></dt><dd>Stanno lavorando</dd></div>
-            <div class="is-waiting"><dt><span lang="it">▲ 1 per te · 4m</span></dt><dd>Aspettano una tua risposta o autorizzazione, con l’attesa più lunga</dd></div>
-            <div><dt><span lang="it">⑂ 1 subagente</span></dt><dd>Subagenti al lavoro, di Herdr e di Claude Code</dd></div>
-            <div><dt><span lang="it">✓ 1 finito</span></dt><dd>Hanno finito e non li hai ancora guardati</dd></div>
-            <div><dt><span lang="it">⚡ 47 tok/s</span></dt><dd>Token di Claude Code: media dell’ultimo minuto e andamento degli ultimi 4</dd></div>
-            <div><dt><span lang="it">‖ 1 in pausa</span></dt><dd>Fermi, già visti. Nascosto finché non lo attivi</dd></div>
-            <div><dt><span lang="it">1 spazio</span></dt><dd>Spazi aperti in Herdr. Nascosto finché non lo attivi</dd></div>
+            <div><dt><span>4 agenti</span></dt><dd>Agenti aperti in Herdr</dd></div>
+            <div><dt><span>● 2 al lavoro</span></dt><dd>Stanno lavorando</dd></div>
+            <div class="is-waiting"><dt><span>▲ 1 per te · 4m</span></dt><dd>Aspettano una tua risposta o autorizzazione, con l’attesa più lunga</dd></div>
+            <div><dt><span>⑂ 1 subagente</span></dt><dd>Subagenti al lavoro, di Herdr e di Claude Code</dd></div>
+            <div><dt><span>✓ 1 finito</span></dt><dd>Hanno finito e non li hai ancora guardati</dd></div>
+            <div><dt><span>⚡ 47 tok/s</span></dt><dd>Token di Claude Code: media dell’ultimo minuto e andamento degli ultimi 4</dd></div>
+            <div><dt><span>‖ 1 in pausa</span></dt><dd>Fermi, già visti. Nascosto finché non lo attivi</dd></div>
+            <div><dt><span>1 spazio</span></dt><dd>Spazi aperti in Herdr. Nascosto finché non lo attivi</dd></div>
         </dl>
     </section>
 
@@ -78,8 +78,8 @@
         </div>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../media/click.png">
-                <img src="../media/click.gif" width="1000" height="620" loading="lazy" alt="Il puntatore arriva sulla barra, che si scurisce. Il clic porta in primo piano la finestra di Herdr App e la barra sparisce; tornando all’editor, ricompare.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="../media/it/click.png">
+                <img src="../media/it/click.gif" width="1000" height="620" loading="lazy" alt="Il puntatore arriva sulla barra, che si scurisce. Il clic porta in primo piano la finestra di Herdr App e la barra sparisce; tornando all’editor, ricompare.">
             </picture>
         </figure>
     </section>
@@ -89,8 +89,8 @@
         <p>Falla scorrere lungo il bordo in alto o lasciala su un altro monitor. Ricorda la posizione, e torna sul monitor principale se scolleghi l’altro.</p>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../media/drag.png">
-                <img src="../media/drag.gif" width="1600" height="325" loading="lazy" alt="La barra viene trascinata al bordo sinistro e poi sul secondo monitor, dove resta.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="../media/it/drag.png">
+                <img src="../media/it/drag.gif" width="1600" height="325" loading="lazy" alt="La barra viene trascinata al bordo sinistro e poi sul secondo monitor, dove resta.">
             </picture>
         </figure>
     </section>
@@ -108,8 +108,8 @@
         </div>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../media/hide.png">
-                <img src="../media/hide.gif" width="1280" height="720" loading="lazy" alt="Una finestra video passa a schermo intero e la barra sparisce. Quando esce dallo schermo intero, la barra torna.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="../media/it/hide.png">
+                <img src="../media/it/hide.gif" width="1280" height="720" loading="lazy" alt="Una finestra video passa a schermo intero e la barra sparisce. Quando esce dallo schermo intero, la barra torna.">
             </picture>
         </figure>
     </section>
@@ -117,12 +117,12 @@
     <section class="side">
         <div class="text">
             <h2>Regolala come vuoi</h2>
-            <p>Scegli il monitor, la posizione, quanto è opaco lo sfondo e quali conteggi vedere. A tutta larghezza copre anche schede e pulsanti delle finestre massimizzate.</p>
+            <p>Scegli il monitor, la posizione, quanto è opaco lo sfondo e quali conteggi vedere. La barra parla italiano e inglese: segue il sistema, oppure scegli tu. A tutta larghezza copre anche schede e pulsanti delle finestre massimizzate.</p>
         </div>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="../media/preferences.png">
-                <img src="../media/preferences.gif" width="1000" height="700" loading="lazy" alt="Nella finestra delle preferenze il cursore dell’opacità cambia lo sfondo della barra, poi l’interruttore della larghezza la estende a tutto lo schermo.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="../media/it/preferences.png">
+                <img src="../media/it/preferences.gif" width="1000" height="700" loading="lazy" alt="Nella finestra delle preferenze il cursore dell’opacità cambia lo sfondo della barra, poi l’interruttore della larghezza la estende a tutto lo schermo.">
             </picture>
         </figure>
     </section>

@@ -4,6 +4,12 @@
 #      ./install.sh --remove   disattiva e rimuove, preferenze comprese
 set -euo pipefail
 
+# Messaggi nella lingua del sistema, come l'estensione: italiano, altrimenti inglese.
+case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in
+    it*) say() { echo "$2"; } ;;
+    *) say() { echo "$1"; } ;;
+esac
+
 uuid="herdr-hud@herdr.local"
 source_dir="$(cd "$(dirname "$0")" && pwd)/extension"
 target="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$uuid"
@@ -29,9 +35,10 @@ case "${1:-}" in
         cp -r "$source_dir" "$target"
         glib-compile-schemas --strict "$target/schemas"
         set_enabled yes
-        echo "Installata in $target."
-        echo "Esci dalla sessione e rientra per caricarla (su Wayland la Shell non si riavvia)."
-        echo "Per spegnerla: gnome-extensions disable $uuid"
+        say "Installed in $target." "Installata in $target."
+        say "Log out and back in to load it (on Wayland the Shell cannot restart)." \
+            "Esci dalla sessione e rientra per caricarla (su Wayland la Shell non si riavvia)."
+        say "To turn it off: gnome-extensions disable $uuid" "Per spegnerla: gnome-extensions disable $uuid"
         ;;
     --remove)
         set_enabled no
@@ -40,10 +47,10 @@ case "${1:-}" in
             gsettings --schemadir "$target/schemas" reset-recursively org.gnome.shell.extensions.herdr-hud
             rm -rf "$target"
         fi
-        echo "Rimossa."
+        say "Removed." "Rimossa."
         ;;
     *)
-        echo "Uso: $0 [--remove]" >&2
+        say "Usage: $0 [--remove]" "Uso: $0 [--remove]" >&2
         exit 2
         ;;
 esac

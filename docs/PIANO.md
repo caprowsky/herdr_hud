@@ -21,13 +21,16 @@ herdr_hud/
 │   ├── windowTracker.js  finestre di Herdr App
 │   ├── bar.js          barra, clic e trascinamento
 │   ├── placement.js    calcolo della posizione, senza dipendenze da GNOME
+│   ├── strings.js     testi in inglese e in italiano, senza dipendenze da GNOME
 │   ├── prefs.js
 │   ├── stylesheet.css
 │   └── schemas/
 ├── tests/
 │   ├── run.sh          test dei moduli e copertura
-│   └── session/run.sh  requisiti in una GNOME Shell isolata
-└── install.sh          installazione e rimozione
+│   ├── session/run.sh  requisiti in una GNOME Shell isolata
+│   └── session/media.sh  schermate e GIF nelle due lingue
+├── install.sh          installazione e rimozione
+└── pack.sh             zip per release ed extensions.gnome.org
 ```
 
 ## Fasi
@@ -44,11 +47,14 @@ herdr_hud/
   *Fatto quando* passano tutti i requisiti e, dopo dieci cicli di attivazione e disattivazione, il log non riporta errori.
 - [x] **6. Indicatori geek (0.2.0).** Token al secondo con sparkline, attesa più lunga, subagenti.
   *Fatto quando* passano i test dei moduli e la sessione di prova, anche con dash-to-panel.
+- [x] **7. Due lingue (0.3.0).** Interfaccia in italiano e in inglese, `url` e descrizione in inglese in `metadata.json`, `pack.sh`, schermate e GIF nelle due lingue.
+  *Fatto quando* la sessione di prova passa in entrambe le lingue.
+- [ ] **8. extensions.gnome.org.** Lettura completa del codice, invio dello zip e risposte alla revisione.
 
 ## Prove
 
-- **Automatiche**: `model.js`, `placement.js`, `herdrClient.js`, `activity.js` e `transcripts.js` con `gjs`, usando un socket e transcript finti. Copertura minima dell'80% su questi moduli.
-- **Sessione separata**: `tests/session/run.sh [cartella screenshot]` avvia GNOME Shell headless con HOME, bus e socket propri, due monitor virtuali e finestre finte, e verifica R1-R9. Con `DASH_TO_PANEL=1` carica anche una copia di dash-to-panel. Le due varianti vanno lanciate una dopo l'altra: insieme sovraccaricano la macchina e i tempi saltano. Per una prova a mano c'è `gnome-shell --devkit` (pacchetto `mutter-dev-bin`).
+- **Automatiche**: `model.js`, `placement.js`, `herdrClient.js`, `activity.js`, `transcripts.js` e `strings.js` con `gjs`, usando un socket e transcript finti. Copertura minima dell'80% su questi moduli.
+- **Sessione separata**: `tests/session/run.sh [cartella screenshot]` avvia GNOME Shell headless con HOME, bus e socket propri, due monitor virtuali e finestre finte, e verifica R1-R10. Con `SESSION_LANG=it` la sessione è in italiano, altrimenti in inglese. Con `DASH_TO_PANEL=1` carica anche una copia di dash-to-panel. Le due varianti vanno lanciate una dopo l'altra: insieme sovraccaricano la macchina e i tempi saltano. Per una prova a mano c'è `gnome-shell --devkit` (pacchetto `mutter-dev-bin`).
 - **Manuali**: due monitor, finestra massimizzata, minimizzata e su un altro spazio di lavoro, schermo intero, blocco e sblocco dello schermo.
 
 ## Rischi

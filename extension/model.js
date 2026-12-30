@@ -3,13 +3,13 @@
 const STATUSES = ['working', 'blocked', 'done', 'idle'];
 
 const INDICATORS = [
-    {key: 'agents', symbol: '', one: 'agente', many: 'agenti'},
-    {key: 'working', symbol: '●', one: 'al lavoro', many: 'al lavoro'},
-    {key: 'blocked', symbol: '▲', one: 'per te', many: 'per te'},
-    {key: 'subagents', symbol: '⑂', one: 'subagente', many: 'subagenti'},
-    {key: 'done', symbol: '✓', one: 'finito', many: 'finiti'},
-    {key: 'idle', symbol: '‖', one: 'in pausa', many: 'in pausa'},
-    {key: 'spaces', symbol: '', one: 'spazio', many: 'spazi'},
+    {key: 'agents', symbol: ''},
+    {key: 'working', symbol: '●'},
+    {key: 'blocked', symbol: '▲'},
+    {key: 'subagents', symbol: '⑂'},
+    {key: 'done', symbol: '✓'},
+    {key: 'idle', symbol: '‖'},
+    {key: 'spaces', symbol: ''},
 ];
 
 export const DEFAULT_VISIBLE = ['agents', 'working', 'subagents', 'blocked', 'wait', 'done', 'tokens'];
@@ -63,13 +63,15 @@ export function parseResponse(text) {
 /**
  * Indicatori da mostrare: gli zeri si nascondono, tranne il totale degli agenti.
  * `summary.waitMs` è l'attesa più lunga, `summary.tokens` è `{rate, spark}` o null.
+ * `labels` ha singolare e plurale di ogni indicatore, da strings.js.
  */
-export function indicators(summary, visible = DEFAULT_VISIBLE) {
+export function indicators(summary, labels, visible = DEFAULT_VISIBLE) {
     const wait = visible.includes('wait') ? formatWait(summary.waitMs ?? 0) : '';
     const counts = INDICATORS
         .filter(({key}) => visible.includes(key) && (key === 'agents' || summary[key] > 0))
-        .map(({key, symbol, one, many}) => {
+        .map(({key, symbol}) => {
             const count = summary[key];
+            const [one, many] = labels[key];
             const text = `${symbol} ${count} ${count === 1 ? one : many}`.trim();
             return {key, text: key === 'blocked' && wait ? `${text} · ${wait}` : text};
         });

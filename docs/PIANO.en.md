@@ -21,13 +21,16 @@ herdr_hud/
 │   ├── windowTracker.js  Herdr App windows
 │   ├── bar.js          bar, click and drag
 │   ├── placement.js    position calculation, no GNOME dependencies
+│   ├── strings.js     texts in English and Italian, no GNOME dependencies
 │   ├── prefs.js
 │   ├── stylesheet.css
 │   └── schemas/
 ├── tests/
 │   ├── run.sh          module tests and coverage
-│   └── session/run.sh  requirements in an isolated GNOME Shell
-└── install.sh          installation and removal
+│   ├── session/run.sh  requirements in an isolated GNOME Shell
+│   └── session/media.sh  screenshots and GIFs in both languages
+├── install.sh          installation and removal
+└── pack.sh             zip for releases and extensions.gnome.org
 ```
 
 ## Phases
@@ -44,11 +47,14 @@ herdr_hud/
   *Done when* all requirements pass and, after ten enable/disable cycles, the log shows no errors.
 - [x] **6. Geek indicators (0.2.0).** Tokens per second with sparkline, longest wait, subagents.
   *Done when* the module tests and the test session pass, with dash-to-panel too.
+- [x] **7. Two languages (0.3.0).** Interface in Italian and English, `url` and English description in `metadata.json`, `pack.sh`, screenshots and GIFs in both languages.
+  *Done when* the test session passes in both languages.
+- [ ] **8. extensions.gnome.org.** Full read-through of the code, submission of the zip and answers to the review.
 
 ## Tests
 
-- **Automated**: `model.js`, `placement.js`, `herdrClient.js`, `activity.js` and `transcripts.js` with `gjs`, using a fake socket and fake transcripts. Minimum coverage of 80% on these modules.
-- **Separate session**: `tests/session/run.sh [screenshot folder]` starts a headless GNOME Shell with its own HOME, bus and socket, two virtual monitors and fake windows, and verifies R1-R9. With `DASH_TO_PANEL=1` it also loads a copy of dash-to-panel. Run the two variants one after the other: together they overload the machine and the timings break. For a manual test there is `gnome-shell --devkit` (`mutter-dev-bin` package).
+- **Automated**: `model.js`, `placement.js`, `herdrClient.js`, `activity.js`, `transcripts.js` and `strings.js` with `gjs`, using a fake socket and fake transcripts. Minimum coverage of 80% on these modules.
+- **Separate session**: `tests/session/run.sh [screenshot folder]` starts a headless GNOME Shell with its own HOME, bus and socket, two virtual monitors and fake windows, and verifies R1-R10. With `SESSION_LANG=it` the session is in Italian, otherwise in English. With `DASH_TO_PANEL=1` it also loads a copy of dash-to-panel. Run the two variants one after the other: together they overload the machine and the timings break. For a manual test there is `gnome-shell --devkit` (`mutter-dev-bin` package).
 - **Manual**: two monitors, window maximized, minimized and on another workspace, full screen, locking and unlocking the screen.
 
 ## Risks
@@ -56,7 +62,7 @@ herdr_hud/
 | Risk | Countermeasure |
 |---|---|
 | An error disturbs the Shell | Separate session before installation; `gnome-extensions disable herdr-hud@herdr.local` to turn it off |
-| A Herdr update changes the data format | Response check and the message «dati non disponibili» (data not available) |
+| A Herdr update changes the data format | Response check and the message “data not available” |
 | Conflict with dash-to-panel, which can be at the top of every monitor | Position calculated from the monitor's free area, not from a fixed height |
 | A new GNOME version is not compatible | Version 50 declared in `metadata.json`, new test before every upgrade |
 

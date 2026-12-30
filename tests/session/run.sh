@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prova i requisiti in una GNOME Shell headless isolata: non tocca il desktop in uso.
 # Uso: tests/session/run.sh [cartella per gli screenshot]
+# Con SESSION_LANG=it la sessione è in italiano (serve la lingua it_IT.UTF-8), altrimenti in inglese.
 # Con DASH_TO_PANEL=1 carica anche una copia dell'estensione dash-to-panel installata.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -29,8 +30,11 @@ trap 'rm -rf "$work"' EXIT
 
 export HOME="$work/home" XDG_CONFIG_HOME="$work/home/.config" XDG_DATA_HOME="$work/home/.local/share"
 export XDG_CACHE_HOME="$work/home/.cache" XDG_STATE_HOME="$work/home/.local/state" XDG_RUNTIME_DIR="$work/run"
-export HERDR_APP_HOME="$work/herdr" SHOTS="$shots" ROOT="$root" LC_ALL=C.UTF-8
-unset DISPLAY WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS
+export HERDR_APP_HOME="$work/herdr" SHOTS="$shots" ROOT="$root"
+# La lingua arriva dal sistema, come per chi usa l'estensione: inglese, oppure SESSION_LANG=it.
+export SESSION_LANG="${SESSION_LANG:-en}"
+[[ "$SESSION_LANG" == it ]] && export LC_ALL=it_IT.UTF-8 || export LC_ALL=C.UTF-8
+unset LANGUAGE DISPLAY WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS
 extensions="$XDG_DATA_HOME/gnome-shell/extensions"
 mkdir -p "$extensions" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$HERDR_APP_HOME" "$shots"
 mkdir -m 700 "$XDG_RUNTIME_DIR"

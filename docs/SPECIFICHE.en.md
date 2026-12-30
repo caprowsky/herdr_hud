@@ -2,7 +2,7 @@
 
 [Italiano](SPECIFICHE.md) · **English**
 
-Status: specifications written on 29 December 2026, development in progress: see [PIANO.en.md](PIANO.en.md).
+Status: specifications written on 29 December 2026 and updated on 30 December 2026 (0.3.0), development in progress: see [PIANO.en.md](PIANO.en.md).
 Chosen solution: **option A, GNOME Shell extension**.
 
 ## 1. Goal
@@ -22,21 +22,20 @@ A thin, semi-transparent bar at the top of the monitor, above the other windows,
 | R7 | A click anywhere on it opens Herdr App | Works with the window covered, minimized or on another workspace |
 | R8 | It hides when the active window is Herdr App | Switching from Herdr to another window brings the bar back, and vice versa |
 | R9 | It hides on a monitor with a full-screen window | Full-screen video and presentation; it comes back on exit |
+| R10 | It comes in Italian and English | It follows the system language (English if it is neither); the choice in the preferences prevails and applies at once |
 
 ## 3. Appearance
 
-The interface is in Italian.
-
 ```
 ═══════════════════ Ubuntu panel (dash-to-panel) ═══════════════════════
-        │ Herdr   4 agenti   ● 1 al lavoro   ▲ 2 per te   ✓ 1 finito │
-        └────────────────────────────────────────────────────────────┘
+        │ Herdr   4 agents   ● 1 working   ▲ 2 waiting   ✓ 1 finished │
+        └─────────────────────────────────────────────────────────────┘
 ```
 
 - **Initial position**: centered, right below the panel, on the primary monitor.
 - **Width**: follows the content. Alternatively, from the preferences, the full width of the monitor.
 - **Background**: dark, 55% opacity, rising to 90% on mouse hover.
-- **Actions for you**: if the number is greater than zero, the indicator turns amber. No blinking.
+- **Waiting**: if the number is greater than zero, the indicator turns amber. No blinking.
 - **Accessibility**: every state has a symbol and a text, not just a color.
 - **Dragging**: starts after 8 px of movement, so it is not mistaken for a click.
 
@@ -44,19 +43,19 @@ The bar covers 26 px of the window below, and clicks there go to the HUD. This i
 
 ## 4. Indicators
 
-| Indicator | Label | Meaning | State in Herdr |
-|---|---|---|---|
-| Agents | `agenti` | Total number of open agents | all terminals with an agent |
-| Working | `al lavoro` | They are working | `working` |
-| **For you** | `per te` | Stopped, waiting for your answer or permission | `blocked` |
-| Longest wait | `▲ 1 per te · 4m` | Next to «For you», from one minute up | from when the HUD sees `blocked` |
-| Subagents | `subagenti` | Active subagents | Herdr's `sub_agents` (terminals started with `hc run`) plus Claude Code's subagents |
-| Finished | `finiti` | They have finished and you haven't looked at them yet | `done` |
-| Tokens per second | `tok/s` | Tokens produced by Claude Code: average over the last minute and trend over the last 4 | Claude Code transcripts |
-| Idle | `in pausa` | Stopped, already seen; hidden by default, can be enabled | `idle` |
-| Spaces | `spazi` | Number of open spaces; hidden by default, can be enabled | `spaces` list |
+| Indicator | Meaning | State in Herdr |
+|---|---|---|
+| Agents | Total number of open agents | all terminals with an agent |
+| Working | They are working | `working` |
+| **Waiting** | Stopped, waiting for your answer or permission | `blocked` |
+| Longest wait | Next to “Waiting”, from one minute up: `▲ 1 waiting · 4m` | from when the HUD sees `blocked` |
+| Subagents | Active subagents | Herdr's `sub_agents` (terminals started with `hc run`) plus Claude Code's subagents |
+| Finished | They have finished and you haven't looked at them yet | `done` |
+| Tokens per second | Tokens produced by Claude Code: average over the last minute and trend over the last 4 | Claude Code transcripts |
+| Idle | Stopped, already seen; hidden by default, can be enabled | `idle` |
+| Spaces | Number of open spaces; hidden by default, can be enabled | `spaces` list |
 
-Indicators at zero are hidden, except the total. If Herdr doesn't respond, the bar shows «dati non disponibili» (data not available) and leaves no stale numbers on screen.
+Indicators at zero are hidden, except the total. If Herdr doesn't respond, the bar shows “data not available” and leaves no stale numbers on screen.
 
 ## 5. Operation
 
@@ -68,7 +67,8 @@ Indicators at zero are hidden, except the total. If Herdr doesn't respond, the b
 - **Visibility**: the bar is visible if Herdr App is open and is not the active window, there is no full-screen window on the bar's monitor, and the Activities overview is closed.
 - **Overlay**: element drawn by the Shell, without reserving screen space.
 - **Click**: the Shell activates the existing window. The HUD does not start a second copy of the app.
-- **Preferences**: monitor, horizontal position, width, opacity, visible indicators.
+- **Preferences**: monitor, horizontal position, width, opacity, language, visible indicators.
+- **Language**: the texts of both languages are in `strings.js`. Automatic uses the first system language that is translated, otherwise English. `install.sh` follows the system language too.
 
 ## 6. Constraints
 
@@ -83,6 +83,6 @@ List of agents on mouse hover, click on a single agent, costs, Cockpit PRs and t
 
 ## 8. Decisions confirmed on 29 December 2026
 
-1. **Shape**: thin strip («a righetta», like a ruler line).
+1. **Shape**: thin strip, like a ruler line.
 2. **Herdr in the foreground**: the bar hides while Herdr is in use and comes back when switching to another window.
 3. **Full screen**: the bar hides on the monitor with a full-screen window.

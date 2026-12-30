@@ -1,5 +1,9 @@
 import {formatWait, indicators, parseResponse} from '../extension/model.js';
+import {stringsFor} from '../extension/strings.js';
 import {equal, test, throws} from './harness.js';
+
+const EN = stringsFor('en').indicators;
+const IT = stringsFor('it').indicators;
 
 const terminal = (status, app = 'claude-code') => ({terminal: 't1', app, status, sub_agents: []});
 const space = (...terminals) => ({name: 's', tabs: [{name: 't', terminals}]});
@@ -41,21 +45,26 @@ test('risposte non valide', () => {
 
 const summary = {agents: 4, working: 1, blocked: 2, done: 1, idle: 0, spaces: 3};
 
+const texts = (...args) => indicators(...args).map(i => i.text);
+
 test('indicatori nell\'ordine delle specifiche, senza zeri', () => {
-    equal(indicators(summary).map(i => i.text),
-        ['4 agenti', '● 1 al lavoro', '▲ 2 per te', '✓ 1 finito']);
+    equal(texts(summary, IT), ['4 agenti', '● 1 al lavoro', '▲ 2 per te', '✓ 1 finito']);
+    equal(texts(summary, EN), ['4 agents', '● 1 working', '▲ 2 waiting', '✓ 1 finished']);
 });
 
 test('il totale resta anche a zero', () => {
-    equal(indicators({agents: 0, working: 0, blocked: 0, done: 0, idle: 0, spaces: 0})
-        .map(i => i.text), ['0 agenti']);
+    const zero = {agents: 0, working: 0, blocked: 0, done: 0, idle: 0, spaces: 0};
+    equal(texts(zero, IT), ['0 agenti']);
+    equal(texts(zero, EN), ['0 agents']);
 });
 
 test('singolari, plurali e indicatori facoltativi', () => {
     const all = ['agents', 'working', 'blocked', 'done', 'idle', 'spaces'];
-    equal(indicators({agents: 1, working: 0, blocked: 0, done: 2, idle: 3, spaces: 1}, all)
-        .map(i => i.text), ['1 agente', '✓ 2 finiti', '‖ 3 in pausa', '1 spazio']);
-    equal(indicators(summary, ['spaces']).map(i => i.text), ['3 spazi']);
+    const counts = {agents: 1, working: 0, blocked: 0, done: 2, idle: 3, spaces: 1};
+    equal(texts(counts, IT, all), ['1 agente', '✓ 2 finiti', '‖ 3 in pausa', '1 spazio']);
+    equal(texts(counts, EN, all), ['1 agent', '✓ 2 finished', '‖ 3 idle', '1 space']);
+    equal(texts(summary, IT, ['spaces']), ['3 spazi']);
+    equal(texts(summary, EN, ['spaces']), ['3 spaces']);
 });
 
 test('sotto-agenti di Herdr attivi, a ogni livello', () => {
@@ -70,8 +79,10 @@ test('formato dell\'attesa', () => {
 
 test('attesa, subagenti e token nella barra', () => {
     const full = {...summary, subagents: 3, waitMs: 240_000, tokens: {rate: 84, spark: '▁▂█'}};
-    equal(indicators(full).map(i => i.text),
+    equal(texts(full, IT),
         ['4 agenti', '● 1 al lavoro', '▲ 2 per te · 4m', '⑂ 3 subagenti', '✓ 1 finito', '⚡ 84 tok/s ▁▂█']);
-    equal(indicators(full, ['blocked']).map(i => i.text), ['▲ 2 per te']);
-    equal(indicators({...full, tokens: null}, ['tokens']), []);
+    equal(texts(full, EN),
+        ['4 agents', '● 1 working', '▲ 2 waiting · 4m', '⑂ 3 subagents', '✓ 1 finished', '⚡ 84 tok/s ▁▂█']);
+    equal(texts(full, IT, ['blocked']), ['▲ 2 per te']);
+    equal(texts({...full, tokens: null}, EN, ['tokens']), []);
 });
