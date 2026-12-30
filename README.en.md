@@ -1,6 +1,6 @@
 <div align="center">
 
-[Italiano](README.md) · **English**
+[Italiano](README.md) · **English** · [Website](https://caprowsky.github.io/herdr_hud/)
 
 <img src="docs/img/banner.en.png" alt="Herdr HUD: your Herdr agents at a glance, above every window" width="100%">
 
@@ -37,6 +37,8 @@ When several agents work at once, time is lost on the ones that have stopped to 
 <img src="docs/img/barra-mouse.png" alt="Almost opaque bar on mouse hover" width="700"><br>
 <sub><b>On hover</b>: 90% background</sub>
 </p>
+
+<p align="center"><img src="docs/media/click.gif" alt="A click on the bar opens Herdr App; back in the editor, the bar returns" width="700"></p>
 
 - **It moves nothing.** It is 26 px tall, sits above your windows and does not resize them.
 - **It hides when you don't need it**: while you use Herdr, in full screen, in the Activities overview.
@@ -247,7 +249,7 @@ herdr_hud/
 │   └── schemas/        GSettings keys
 ├── tests/              module tests
 │   └── session/        requirement checks in an isolated GNOME Shell
-├── docs/               specifications, plan and images
+├── docs/               website (GitHub Pages), specifications, plan and images
 ├── install.sh          installation and removal
 └── LICENSE             MIT license
 ```
@@ -258,11 +260,12 @@ herdr_hud/
 tests/run.sh                                  # 45 module tests and coverage (80% minimum)
 tests/session/run.sh /tmp/shots               # 22 checks in a headless GNOME Shell, with screenshots
 DASH_TO_PANEL=1 tests/session/run.sh /tmp/shots   # the same, alongside dash-to-panel
+tests/session/demo.sh                         # records the website GIFs into docs/media (needs ffmpeg)
 ```
 
 The session test uses its own HOME, bus and socket, two virtual monitors and fake windows: **it does not touch your desktop**. It checks requirements R1–R9 of the specifications and ten enable/disable cycles. Run the two variants one after the other.
 
-The screenshots on this page come from there, so the data is fake; only the banner at the top is an illustration.
+The screenshots and GIFs on this page come from there, so the data is fake; only the banner at the top is an illustration.
 
 ### Troubleshooting
 
