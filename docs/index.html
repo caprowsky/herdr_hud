@@ -24,13 +24,16 @@
         <a href="https://github.com/caprowsky/herdr_hud">GitHub</a>
     </nav>
     <button class="hud" type="button" title="Drag me sideways, or click to see what opens">
-        <b>Herdr</b>
+        <b data-part="title">Herdr</b>
         <span data-part="offline" class="off" hidden></span>
-        <span data-part="agents" class="extra">4 agents</span>
+        <span data-part="agents">4 agents</span>
         <span data-part="working">● 2 working</span>
         <span data-part="blocked" class="waiting">▲ 1 waiting</span>
+        <span data-part="subagents" hidden></span>
         <span data-part="done">✓ 1 finished</span>
-        <span data-part="tokens" class="tokens extra"><span data-part="rate">⚡ 31 tok/s</span><span data-part="spark" class="spark" aria-hidden="true"></span></span>
+        <span data-part="idle" hidden></span>
+        <span data-part="spaces" hidden></span>
+        <span data-part="tokens" class="tokens"><span data-part="rate">⚡ 31 tok/s</span><span data-part="spark" class="spark" aria-hidden="true"></span></span>
     </button>
 
     <main id="top">
@@ -41,12 +44,14 @@
             <p class="get"><a class="main" href="#install">Install it</a> <a href="https://github.com/caprowsky/herdr_hud">Read the code on GitHub</a></p>
         </div>
         <fieldset class="try">
-            <legend>Try the bar above</legend>
+            <legend>Watch the bar above</legend>
+            <label><input type="radio" name="state" value="live" checked> Let it run</label>
             <label><input type="radio" name="state" value="working" data-note="Nothing needs you. The green line is the pace of the tokens Claude Code has produced in the last 4 minutes."> All four agents are working</label>
-            <label><input type="radio" name="state" value="blocked" data-note="“Waiting” turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half." checked> One agent needs an answer</label>
+            <label><input type="radio" name="state" value="blocked" data-note="“Waiting” turns amber, and after a minute it also shows how long the agent has been waiting."> One agent needs an answer</label>
             <label><input type="radio" name="state" value="done" data-note="“Finished” counts the agents that finished and that you haven’t looked at yet."> All four have finished</label>
             <label><input type="radio" name="state" value="offline" data-note="The bar says so instead of leaving old numbers on screen."> Herdr stops responding</label>
-            <p aria-live="polite">“Waiting” turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half.</p>
+            <p></p>
+            <small>Simulated data: here a minute lasts a second and a half.</small>
         </fieldset>
     </header>
 
