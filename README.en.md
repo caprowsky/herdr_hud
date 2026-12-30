@@ -71,6 +71,16 @@ If Herdr doesn't respond, the bar says so («dati non disponibili», data not av
 
 You need **GNOME Shell 50 on Wayland**, Herdr App, `python3`, and the `gsettings` and `glib-compile-schemas` commands. The project is tested on Ubuntu 26.04; other GNOME versions are not declared compatible.
 
+**From the zip** in the [latest release](https://github.com/caprowsky/herdr_hud/releases/latest), once downloaded:
+
+```bash
+gnome-extensions install --force herdr-hud@herdr.local.shell-extension.zip
+```
+
+After logging back in, enable it with `gnome-extensions enable herdr-hud@herdr.local`.
+
+**From source**, enabled automatically:
+
 ```bash
 git clone https://github.com/caprowsky/herdr_hud.git
 cd herdr_hud
