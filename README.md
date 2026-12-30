@@ -69,6 +69,16 @@ Se Herdr non risponde, la barra lo dice e non lascia a schermo numeri vecchi:
 
 Servono **GNOME Shell 50 su Wayland**, Herdr App, `python3` e i comandi `gsettings` e `glib-compile-schemas`. Il progetto è provato su Ubuntu 26.04; altre versioni di GNOME non sono dichiarate compatibili.
 
+**Dallo zip** dell'[ultima release](https://github.com/caprowsky/herdr_hud/releases/latest), dopo averlo scaricato:
+
+```bash
+gnome-extensions install --force herdr-hud@herdr.local.shell-extension.zip
+```
+
+Dopo il nuovo accesso, attivala con `gnome-extensions enable herdr-hud@herdr.local`.
+
+**Dal codice**, con attivazione automatica:
+
 ```bash
 git clone https://github.com/caprowsky/herdr_hud.git
 cd herdr_hud
