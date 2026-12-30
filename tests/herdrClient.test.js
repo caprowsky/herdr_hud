@@ -91,3 +91,17 @@ test('riavvio immediato: una sola lettura valida', () => withFake(REPLY, async f
     poller.stop();
     equal(seen.map(s => s?.agents), [1]);
 }));
+
+test('cancel rimuove subito il timeout, senza aspettare la fine della richiesta', () => withFake(null, async fake => {
+    const client = new HerdrClient(fake.path, 5000);
+    const first = client.fetch();
+    equal(client.isWaiting, true);
+    client.cancel();
+    equal(client.isWaiting, false, 'dopo cancel');
+    // La richiesta annullata, finendo, non deve togliere il timeout di quella nuova.
+    const second = client.fetch();
+    await rejects(first);
+    equal(client.isWaiting, true, 'seconda richiesta');
+    client.cancel();
+    await rejects(second);
+}));

@@ -16,15 +16,22 @@ export class HerdrClient {
         this._path = path;
         this._timeoutMs = timeoutMs;
         this._cancellable = null;
+        this._timer = 0;
+    }
+
+    /** Vero se c'è un timeout in attesa. */
+    get isWaiting() {
+        return this._timer !== 0;
     }
 
     /** Restituisce i conteggi, oppure fallisce per socket assente, timeout o formato non valido. */
     async fetch() {
+        this.cancel();
         const cancellable = new Gio.Cancellable();
         this._cancellable = cancellable;
         let timedOut = false;
-        let timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this._timeoutMs, () => {
-            timer = 0;
+        this._timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this._timeoutMs, () => {
+            this._timer = 0;
             timedOut = true;
             cancellable.cancel();
             return GLib.SOURCE_REMOVE;
@@ -34,14 +41,23 @@ export class HerdrClient {
         } catch (error) {
             throw timedOut ? new Error('timeout nella lettura di Herdr') : error;
         } finally {
-            if (timer)
-                GLib.source_remove(timer);
+            // Se nel frattempo è partita un'altra richiesta, il timeout è il suo.
+            if (this._cancellable === cancellable)
+                this._removeTimer();
         }
     }
 
+    /** Annulla la richiesta in corso e rimuove subito il suo timeout. */
     cancel() {
+        this._removeTimer();
         this._cancellable?.cancel();
         this._cancellable = null;
+    }
+
+    _removeTimer() {
+        if (this._timer)
+            GLib.source_remove(this._timer);
+        this._timer = 0;
     }
 
     async _request(cancellable) {
