@@ -14,7 +14,7 @@
 ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-e95420?style=flat-square&logo=ubuntu&logoColor=white)
 ![Wayland](https://img.shields.io/badge/session-Wayland-ffbc00?style=flat-square&logo=wayland&logoColor=white)
 ![JavaScript with GJS](https://img.shields.io/badge/JavaScript-GJS-f7df1e?style=flat-square&logo=javascript&logoColor=black)
-![Tests: 49 on modules, 23 in session](https://img.shields.io/badge/tests-49%20module%20%2B%2023%20session-2ea44f?style=flat-square)
+![Tests: 51 on modules, 23 in session](https://img.shields.io/badge/tests-51%20module%20%2B%2023%20session-2ea44f?style=flat-square)
 ![Minimum coverage 80%](https://img.shields.io/badge/minimum%20coverage-80%25-2ea44f?style=flat-square)
 
 [What it shows](#what-it-shows) ·
@@ -261,7 +261,7 @@ herdr_hud/
 ### Tests
 
 ```bash
-tests/run.sh                                  # 49 module tests and coverage (80% minimum)
+tests/run.sh                                  # 51 module tests and coverage (80% minimum)
 tests/session/run.sh /tmp/shots               # 23 checks in a headless GNOME Shell in English, with screenshots
 SESSION_LANG=it tests/session/run.sh /tmp/shots   # the same, in Italian
 DASH_TO_PANEL=1 tests/session/run.sh /tmp/shots   # the same, alongside dash-to-panel

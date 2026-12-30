@@ -95,3 +95,10 @@ test('cartella assente', async () => {
     equal(reader.snapshot(), {tokens: null, subagents: 0});
     reader.stop();
 });
+
+test('stop chiude subito la ricerca in corso', () => withReader(async reader => {
+    reader.start();
+    equal(reader.isSearching, true);
+    reader.stop();
+    equal(reader.isSearching, false);
+}));

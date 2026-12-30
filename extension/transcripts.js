@@ -19,7 +19,13 @@ export class TranscriptReader {
         this._intervalMs = intervalMs;
         this._timer = 0;
         this._cancellable = null;
+        this._search = null;
         this._reset();
+    }
+
+    /** Vero se il processo `find` è in corso. */
+    get isSearching() {
+        return this._search !== null;
     }
 
     start() {
@@ -38,6 +44,8 @@ export class TranscriptReader {
         this._timer = 0;
         this._cancellable?.cancel();
         this._cancellable = null;
+        this._search?.force_exit();
+        this._search = null;
         this._reset();
     }
 
@@ -86,7 +94,12 @@ export class TranscriptReader {
             '-not', '-path', '*claude-mem-observer-sessions*',
             '-printf', '%s %p\\n',
         ], Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
-        const [, output] = await call(process, 'communicate_utf8_async', 'communicate_utf8_finish', null, cancellable);
+        this._search = process;
+        const [, output] = await call(process, 'communicate_utf8_async', 'communicate_utf8_finish', null, cancellable)
+            .finally(() => {
+                if (this._search === process)
+                    this._search = null;
+            });
         return output.split('\n').filter(Boolean).map(line => {
             const space = line.indexOf(' ');
             return {size: Number(line.slice(0, space)), path: line.slice(space + 1)};

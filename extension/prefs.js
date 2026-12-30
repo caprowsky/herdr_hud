@@ -108,13 +108,19 @@ export default class HerdrHudPreferences extends ExtensionPreferences {
         let page = buildPage(settings);
         window.add(page);
         // La finestra cambia lingua subito, quando il menu a tendina ha finito di chiudersi.
-        const changed = settings.connect('changed::language', () => GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
-            window.remove(page);
-            page = buildPage(settings);
-            window.add(page);
-            return GLib.SOURCE_REMOVE;
-        }));
+        let rebuild = 0;
+        const changed = settings.connect('changed::language', () => {
+            rebuild ||= GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                rebuild = 0;
+                window.remove(page);
+                page = buildPage(settings);
+                window.add(page);
+                return GLib.SOURCE_REMOVE;
+            });
+        });
         window.connect('close-request', () => {
+            if (rebuild)
+                GLib.source_remove(rebuild);
             settings.disconnect(changed);
             return false;
         });
