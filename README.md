@@ -8,7 +8,7 @@
 
 **Una barra sottile per GNOME Shell che dice come stanno gli agenti di Herdr App e se qualcuno aspetta te.**
 
-![Versione 0.3.0](https://img.shields.io/badge/versione-0.3.0-b0455f?style=flat-square)
+![Versione 0.3.1](https://img.shields.io/badge/versione-0.3.1-b0455f?style=flat-square)
 [![Licenza MIT](https://img.shields.io/badge/licenza-MIT-blue?style=flat-square)](LICENSE)
 ![GNOME Shell 50](https://img.shields.io/badge/GNOME%20Shell-50-4a86cf?style=flat-square&logo=gnome&logoColor=white)
 ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-e95420?style=flat-square&logo=ubuntu&logoColor=white)
@@ -47,7 +47,7 @@ Quando più agenti lavorano insieme, il tempo si perde sugli agenti fermi ad asp
 - **Legge soltanto.** Non invia comandi agli agenti, non modifica i file di Herdr e non usa la rete.
 
 > [!NOTE]
-> **Stato del progetto.** Le funzioni della 0.3.0 sono complete e provate in una GNOME Shell isolata. Il [piano](docs/PIANO.md) tiene ancora aperta la fase 5: installazione e prova nella sessione vera.
+> **Stato del progetto.** Le funzioni della 0.3.1 sono complete e provate in una GNOME Shell isolata. Il [piano](docs/PIANO.md) tiene ancora aperta la fase 5: installazione e prova nella sessione vera.
 
 ## Che cosa mostra
 
@@ -72,13 +72,20 @@ Se Herdr non risponde, la barra lo dice e non lascia a schermo numeri vecchi:
 
 Servono **GNOME Shell 50 su Wayland**, Herdr App, `python3` e i comandi `gsettings` e `glib-compile-schemas`. Il progetto è provato su Ubuntu 26.04; altre versioni di GNOME non sono dichiarate compatibili.
 
-**Dallo zip** dell'[ultima release](https://github.com/caprowsky/herdr_hud/releases/latest), dopo averlo scaricato:
+**Dallo zip**: dall'[ultima release](https://github.com/caprowsky/herdr_hud/releases/latest) scarica `herdr-hud@caprowsky.github.io.shell-extension.zip`. Non usare «Source code (zip)», che GitHub aggiunge da solo: contiene il repository, non l'estensione pronta. Poi:
 
 ```bash
-gnome-extensions install --force herdr-hud@herdr.local.shell-extension.zip
+gnome-extensions install --force herdr-hud@caprowsky.github.io.shell-extension.zip
 ```
 
-Dopo il nuovo accesso, attivala con `gnome-extensions enable herdr-hud@herdr.local`.
+Dopo il nuovo accesso, attivala con `gnome-extensions enable herdr-hud@caprowsky.github.io`.
+
+Dalla 0.3.1 l'identificativo è cambiato. Se avevi una versione precedente, togli quella vecchia (le preferenze restano):
+
+```bash
+gnome-extensions disable herdr-hud@herdr.local
+rm -r ~/.local/share/gnome-shell/extensions/herdr-hud@herdr.local
+```
 
 **Dal codice**, con attivazione automatica:
 
@@ -93,14 +100,14 @@ Poi **esci dalla sessione e rientra**: su Wayland la Shell non si può riavviare
 | Per… | Comando |
 |:--|:--|
 | aggiornare | `git pull && ./install.sh`, poi logout e login |
-| spegnerla | `gnome-extensions disable herdr-hud@herdr.local` |
-| riaccenderla | `gnome-extensions enable herdr-hud@herdr.local` |
+| spegnerla | `gnome-extensions disable herdr-hud@caprowsky.github.io` |
+| riaccenderla | `gnome-extensions enable herdr-hud@caprowsky.github.io` |
 | rimuoverla, preferenze comprese | `./install.sh --remove` |
 
 ## Preferenze
 
 ```bash
-gnome-extensions prefs herdr-hud@herdr.local
+gnome-extensions prefs herdr-hud@caprowsky.github.io
 ```
 
 <table>
@@ -145,7 +152,7 @@ flowchart LR
         wins["Finestre<br/>della Shell"]
     end
 
-    subgraph ext["Estensione herdr-hud@herdr.local"]
+    subgraph ext["Estensione herdr-hud@caprowsky.github.io"]
         client["herdrClient.js<br/>ogni 2 s"]
         trans["transcripts.js<br/>ogni 5 s"]
         track["windowTracker.js"]
@@ -276,7 +283,7 @@ Le schermate e le GIF di questa pagina vengono da lì, quindi i dati sono finti;
 
 ```bash
 journalctl --user -b -g herdr-hud             # log della sessione corrente
-gnome-extensions info herdr-hud@herdr.local     # stato dell'estensione
+gnome-extensions info herdr-hud@caprowsky.github.io     # stato dell'estensione
 ```
 
 ### Documenti

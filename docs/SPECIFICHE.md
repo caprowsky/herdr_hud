@@ -2,7 +2,7 @@
 
 **Italiano** · [English](SPECIFICHE.en.md)
 
-Stato: specifiche scritte il 29/12/2026 e aggiornate il 30/12/2026 (0.3.0), sviluppo in corso: vedi [PIANO.md](PIANO.md).
+Stato: specifiche scritte il 29/12/2026 e aggiornate il 30/12/2026 (0.3.1), sviluppo in corso: vedi [PIANO.md](PIANO.md).
 Soluzione scelta: **ipotesi A, estensione di GNOME Shell**.
 
 ## 1. Obiettivo

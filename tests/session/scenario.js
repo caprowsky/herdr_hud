@@ -17,7 +17,7 @@ const test = (name, fn) => {
 };
 
 const ROOT = GLib.getenv('ROOT');
-const UUID = 'herdr-hud@herdr.local';
+const UUID = 'herdr-hud@caprowsky.github.io';
 const HUD = `Main.extensionManager.lookup('${UUID}').stateObj._hud`;
 const SETTINGS = `${HUD}._settings`;
 

@@ -12,4 +12,4 @@ for file in "$root"/extension/*.js; do
     [[ "$name" == extension.js || "$name" == prefs.js ]] || sources+=("--extra-source=$name")
 done
 gnome-extensions pack "$root/extension" --force --out-dir="$out" "${sources[@]}"
-echo "$out/herdr-hud@herdr.local.shell-extension.zip"
+echo "$out/herdr-hud@caprowsky.github.io.shell-extension.zip"
