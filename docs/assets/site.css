@@ -75,6 +75,7 @@ img { display: block; width: 100%; height: auto; }
     color: #fff;
     font: 400 1rem/1 "Strip Sans", Ubuntu, sans-serif;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
     text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
     transform: translateX(-50%);
     cursor: pointer;
@@ -84,10 +85,11 @@ img { display: block; width: 100%; height: auto; }
 
 .hud.placed { transform: none; }
 .hud:hover, .hud:active { background: rgb(18 18 22 / 0.95); }
+.hud > * { flex: none; }
 .hud b { font-weight: 700; }
 .hud [hidden] { display: none !important; }
 .hud .waiting { color: var(--waiting); font-weight: 700; }
-.hud .tokens { color: var(--tokens); display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.hud .tokens { color: var(--tokens); display: flex; align-items: center; gap: 8px; }
 .hud .off { font-style: italic; }
 .hud .spark { display: flex; align-items: flex-end; gap: 1px; height: 16px; }
 .hud .spark i { width: 6px; background: var(--tokens); }
@@ -118,7 +120,9 @@ img { display: block; width: 100%; height: auto; }
 .try label:last-of-type { border-bottom: 1px solid rgb(255 255 255 / 0.25); }
 .try input { width: 18px; height: 18px; margin: 0; accent-color: #fff; }
 .try label:has(:checked) { font-weight: 700; }
-.try p { margin-top: 14px; min-height: 4.8em; color: #f6e6ef; font-size: 1rem; }
+.try p { margin-top: 14px; min-height: 6.4em; color: #f6e6ef; font-size: 1rem; }
+
+.try small { display: block; color: #ecd9e5; font-size: 0.9375rem; }
 
 /* Sezioni */
 
@@ -180,13 +184,11 @@ footer a { color: #fff; }
 
 @media (max-width: 720px) {
     .hud { gap: 13px; padding: 0 12px; font-size: 0.9375rem; }
-    .hud .extra { display: none; }
     .panel { gap: 16px; }
     figure button { position: static; margin-top: 10px; padding: 11px 16px; }
 }
 
 @media (max-width: 420px) {
-    .hud b { display: none; }
     .legend div { grid-template-columns: 1fr; gap: 2px; }
 }
 
