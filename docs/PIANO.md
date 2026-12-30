@@ -1,5 +1,7 @@
 # Herdr HUD: piano di sviluppo
 
+**Italiano** · [English](PIANO.en.md)
+
 Riferimento: [SPECIFICHE.md](SPECIFICHE.md). Fasi 0-4 concluse il 29/12/2026. Della fase 5 mancano installazione e prova nella sessione vera.
 
 ## Struttura prevista
