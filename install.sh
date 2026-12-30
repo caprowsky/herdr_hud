@@ -10,7 +10,7 @@ case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in
     *) say() { echo "$1"; } ;;
 esac
 
-uuid="herdr-hud@herdr.local"
+uuid="herdr-hud@caprowsky.github.io"
 source_dir="$(cd "$(dirname "$0")" && pwd)/extension"
 target="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$uuid"
 

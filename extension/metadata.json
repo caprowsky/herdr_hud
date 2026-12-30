@@ -1,5 +1,5 @@
 {
-  "uuid": "herdr-hud@herdr.local",
+  "uuid": "herdr-hud@caprowsky.github.io",
   "name": "Herdr HUD",
   "description": "A thin bar that shows how your Herdr App agents are doing and whether any of them is waiting for you.\n\nIt reads Herdr App's local socket and, for tokens and subagents, times, identifiers and token counts from Claude Code's transcripts. It does not use the network.\n\nEnglish and Italian.",
   "shell-version": [
@@ -7,5 +7,5 @@
   ],
   "url": "https://github.com/caprowsky/herdr_hud",
   "settings-schema": "org.gnome.shell.extensions.herdr-hud",
-  "version-name": "0.3.0"
+  "version-name": "0.3.1"
 }

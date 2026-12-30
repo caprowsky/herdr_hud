@@ -9,7 +9,7 @@ Riferimento: [SPECIFICHE.md](SPECIFICHE.md). Fasi 0-4 concluse il 29/12/2026. De
 ```
 herdr_hud/
 ├── docs/
-├── extension/          herdr-hud@herdr.local
+├── extension/          herdr-hud@caprowsky.github.io
 │   ├── metadata.json
 │   ├── extension.js    avvio e arresto
 │   ├── herdrClient.js  lettura del socket
@@ -49,6 +49,8 @@ herdr_hud/
   *Fatto quando* passano i test dei moduli e la sessione di prova, anche con dash-to-panel.
 - [x] **7. Due lingue (0.3.0).** Interfaccia in italiano e in inglese, `url` e descrizione in inglese in `metadata.json`, `pack.sh`, schermate e GIF nelle due lingue.
   *Fatto quando* la sessione di prova passa in entrambe le lingue.
+- [x] **7b. Requisiti di extensions.gnome.org (0.3.1).** Identificativo definitivo, pulizia immediata in `disable()`, controllo con `shexli`.
+  *Fatto quando* `shexli` non segnala nulla sullo zip della release.
 - [ ] **8. extensions.gnome.org.** Lettura completa del codice, invio dello zip e risposte alla revisione.
 
 ## Prove
@@ -61,7 +63,7 @@ herdr_hud/
 
 | Rischio | Contromisura |
 |---|---|
-| Un errore disturba la Shell | Sessione separata prima dell'installazione; `gnome-extensions disable herdr-hud@herdr.local` per spegnerla |
+| Un errore disturba la Shell | Sessione separata prima dell'installazione; `gnome-extensions disable herdr-hud@caprowsky.github.io` per spegnerla |
 | Un aggiornamento di Herdr cambia il formato dei dati | Controllo della risposta e messaggio «dati non disponibili» |
 | Conflitto con dash-to-panel, che può stare in alto su ogni monitor | Posizione calcolata dall'area libera del monitor, non da un'altezza fissa |
 | Una nuova versione di GNOME non è compatibile | Versione 50 dichiarata in `metadata.json`, nuova prova prima di ogni passaggio |

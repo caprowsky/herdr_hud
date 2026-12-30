@@ -2,7 +2,7 @@
 
 [Italiano](SPECIFICHE.md) · **English**
 
-Status: specifications written on 29 December 2026 and updated on 30 December 2026 (0.3.0), development in progress: see [PIANO.en.md](PIANO.en.md).
+Status: specifications written on 29 December 2026 and updated on 30 December 2026 (0.3.1), development in progress: see [PIANO.en.md](PIANO.en.md).
 Chosen solution: **option A, GNOME Shell extension**.
 
 ## 1. Goal

@@ -7,7 +7,7 @@ import {sleep} from '../harness.js';
 
 const ROOT = GLib.getenv('ROOT');
 const SHOTS = GLib.getenv('SHOTS');
-const HUD = "Main.extensionManager.lookup('herdr-hud@herdr.local').stateObj._hud";
+const HUD = "Main.extensionManager.lookup('herdr-hud@caprowsky.github.io').stateObj._hud";
 const SETTINGS = `${HUD}._settings`;
 const BAR = `${HUD}._bar`;
 const OPEN_MS = 15000;
@@ -229,7 +229,7 @@ const CLIPS = {
 
     async preferences() {
         await show(BLOCKED, {waitMinutes: 4, buckets: BUSY});
-        await shell("Main.extensionManager.openExtensionPrefs('herdr-hud@herdr.local', '', {})");
+        await shell("Main.extensionManager.openExtensionPrefs('herdr-hud@caprowsky.github.io', '', {})");
         const prefs = "global.display.list_all_windows().find(w => w.get_title() === 'Herdr HUD')";
         await until(`!!${prefs}`, true, OPEN_MS);
         await sleep(600);

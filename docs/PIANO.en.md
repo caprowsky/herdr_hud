@@ -9,7 +9,7 @@ Reference: [SPECIFICHE.en.md](SPECIFICHE.en.md). Phases 0-4 completed on 29 Dece
 ```
 herdr_hud/
 ├── docs/
-├── extension/          herdr-hud@herdr.local
+├── extension/          herdr-hud@caprowsky.github.io
 │   ├── metadata.json
 │   ├── extension.js    start and stop
 │   ├── herdrClient.js  reads the socket
@@ -49,6 +49,8 @@ herdr_hud/
   *Done when* the module tests and the test session pass, with dash-to-panel too.
 - [x] **7. Two languages (0.3.0).** Interface in Italian and English, `url` and English description in `metadata.json`, `pack.sh`, screenshots and GIFs in both languages.
   *Done when* the test session passes in both languages.
+- [x] **7b. extensions.gnome.org requirements (0.3.1).** Final identifier, immediate cleanup in `disable()`, check with `shexli`.
+  *Done when* `shexli` reports nothing on the release zip.
 - [ ] **8. extensions.gnome.org.** Full read-through of the code, submission of the zip and answers to the review.
 
 ## Tests
@@ -61,7 +63,7 @@ herdr_hud/
 
 | Risk | Countermeasure |
 |---|---|
-| An error disturbs the Shell | Separate session before installation; `gnome-extensions disable herdr-hud@herdr.local` to turn it off |
+| An error disturbs the Shell | Separate session before installation; `gnome-extensions disable herdr-hud@caprowsky.github.io` to turn it off |
 | A Herdr update changes the data format | Response check and the message “data not available” |
 | Conflict with dash-to-panel, which can be at the top of every monitor | Position calculated from the monitor's free area, not from a fixed height |
 | A new GNOME version is not compatible | Version 50 declared in `metadata.json`, new test before every upgrade |
