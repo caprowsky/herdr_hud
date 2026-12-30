@@ -57,7 +57,7 @@ herdr_hud/
 |---|---|
 | Un errore disturba la Shell | Sessione separata prima dell'installazione; `gnome-extensions disable herdr-hud@herdr.local` per spegnerla |
 | Un aggiornamento di Herdr cambia il formato dei dati | Controllo della risposta e messaggio «dati non disponibili» |
-| Conflitto con dash-to-panel, presente in alto su entrambi i monitor | Posizione calcolata dall'area libera del monitor, non da un'altezza fissa |
+| Conflitto con dash-to-panel, che può stare in alto su ogni monitor | Posizione calcolata dall'area libera del monitor, non da un'altezza fissa |
 | Una nuova versione di GNOME non è compatibile | Versione 50 dichiarata in `metadata.json`, nuova prova prima di ogni passaggio |
 
 ## Scelte fatte durante lo sviluppo
