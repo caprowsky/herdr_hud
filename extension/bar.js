@@ -40,12 +40,12 @@ export const Bar = GObject.registerClass({
         this._updateBackground();
     }
 
-    /** `items` viene da model.indicators(); null significa che Herdr non risponde. */
-    setItems(items) {
+    /** `items` viene da model.indicators(); null significa che Herdr non risponde, e si mostra `unavailable`. */
+    setItems(items, unavailable) {
         this.destroy_all_children();
         this._addLabel('Herdr', 'herdr-hud-title');
         if (items === null)
-            this._addLabel('dati non disponibili', 'herdr-hud-unavailable');
+            this._addLabel(unavailable, 'herdr-hud-unavailable');
         else
             items.forEach(({key, text}) => this._addLabel(text, `herdr-hud-${key}`));
         this.accessible_name = this.get_children().map(label => label.text).join(', ');

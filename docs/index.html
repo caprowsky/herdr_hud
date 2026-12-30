@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Herdr HUD: see which agent is waiting for you">
     <meta property="og:description" content="A thin bar for GNOME Shell that shows how your Herdr App agents are doing and whether any of them is waiting for you.">
-    <meta property="og:image" content="https://caprowsky.github.io/herdr_hud/img/banner.en.png">
+    <meta property="og:image" content="https://caprowsky.github.io/herdr_hud/img/en/banner.png">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site.js" defer></script>
@@ -25,11 +25,11 @@
     </nav>
     <button class="hud" type="button" title="Drag me sideways, or click to see what opens">
         <b>Herdr</b>
-        <span data-part="offline" class="off" lang="it" hidden></span>
-        <span data-part="agents" class="extra" lang="it">4 agenti</span>
-        <span data-part="working" lang="it">● 2 al lavoro</span>
-        <span data-part="blocked" class="waiting" lang="it">▲ 1 per te</span>
-        <span data-part="done" lang="it">✓ 1 finito</span>
+        <span data-part="offline" class="off" hidden></span>
+        <span data-part="agents" class="extra">4 agents</span>
+        <span data-part="working">● 2 working</span>
+        <span data-part="blocked" class="waiting">▲ 1 waiting</span>
+        <span data-part="done">✓ 1 finished</span>
         <span data-part="tokens" class="tokens extra"><span data-part="rate">⚡ 31 tok/s</span><span data-part="spark" class="spark" aria-hidden="true"></span></span>
     </button>
 
@@ -43,31 +43,31 @@
         <fieldset class="try">
             <legend>Try the bar above</legend>
             <label><input type="radio" name="state" value="working" data-note="Nothing needs you. The green line is the pace of the tokens Claude Code has produced in the last 4 minutes."> All four agents are working</label>
-            <label><input type="radio" name="state" value="blocked" data-note="“Per te” means “for you”. It turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half." checked> One agent needs an answer</label>
-            <label><input type="radio" name="state" value="done" data-note="“Finiti” counts the agents that finished and that you haven’t looked at yet."> All four have finished</label>
-            <label><input type="radio" name="state" value="offline" data-note="The bar says “data not available” instead of leaving old numbers on screen."> Herdr stops responding</label>
-            <p aria-live="polite">“Per te” means “for you”. It turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half.</p>
+            <label><input type="radio" name="state" value="blocked" data-note="“Waiting” turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half." checked> One agent needs an answer</label>
+            <label><input type="radio" name="state" value="done" data-note="“Finished” counts the agents that finished and that you haven’t looked at yet."> All four have finished</label>
+            <label><input type="radio" name="state" value="offline" data-note="The bar says so instead of leaving old numbers on screen."> Herdr stops responding</label>
+            <p aria-live="polite">“Waiting” turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half.</p>
         </fieldset>
     </header>
 
     <section class="wide">
         <h2>One line to read</h2>
-        <p>Counts at zero disappear, so the bar only gets longer when there is something to say. The labels are in Italian, the only language the extension speaks for now.</p>
+        <p>Counts at zero disappear, so the bar only gets longer when there is something to say.</p>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="media/status.png">
-                <img src="media/status.gif" width="860" height="300" alt="The bar as things change: four agents working, then a subagent, then one finished, then one waiting in amber with the wait rising to four minutes.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/en/status.png">
+                <img src="media/en/status.gif" width="860" height="300" alt="The bar as things change: four agents working, then a subagent, then one finished, then one waiting in amber with the wait rising to four minutes.">
             </picture>
         </figure>
         <dl class="legend">
-            <div><dt><span lang="it">4 agenti</span></dt><dd>Agents open in Herdr</dd></div>
-            <div><dt><span lang="it">● 2 al lavoro</span></dt><dd>Working</dd></div>
-            <div class="is-waiting"><dt><span lang="it">▲ 1 per te · 4m</span></dt><dd>Waiting for your answer or permission, with the longest wait</dd></div>
-            <div><dt><span lang="it">⑂ 1 subagente</span></dt><dd>Subagents at work, from Herdr and Claude Code</dd></div>
-            <div><dt><span lang="it">✓ 1 finito</span></dt><dd>Finished, and you haven’t looked yet</dd></div>
-            <div><dt><span lang="it">⚡ 47 tok/s</span></dt><dd>Claude Code tokens: average of the last minute and trend of the last 4</dd></div>
-            <div><dt><span lang="it">‖ 1 in pausa</span></dt><dd>Idle, already seen. Off until you turn it on</dd></div>
-            <div><dt><span lang="it">1 spazio</span></dt><dd>Spaces open in Herdr. Off until you turn it on</dd></div>
+            <div><dt><span>4 agents</span></dt><dd>Agents open in Herdr</dd></div>
+            <div><dt><span>● 2 working</span></dt><dd>They are working</dd></div>
+            <div class="is-waiting"><dt><span>▲ 1 waiting · 4m</span></dt><dd>They need your answer or permission, with the longest wait</dd></div>
+            <div><dt><span>⑂ 1 subagent</span></dt><dd>Subagents at work, from Herdr and Claude Code</dd></div>
+            <div><dt><span>✓ 1 finished</span></dt><dd>They have finished and you haven’t looked yet</dd></div>
+            <div><dt><span>⚡ 47 tok/s</span></dt><dd>Claude Code tokens: average of the last minute and trend of the last 4</dd></div>
+            <div><dt><span>‖ 1 idle</span></dt><dd>Stopped, already seen. Off until you turn it on</dd></div>
+            <div><dt><span>1 space</span></dt><dd>Spaces open in Herdr. Off until you turn it on</dd></div>
         </dl>
     </section>
 
@@ -78,8 +78,8 @@
         </div>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="media/click.png">
-                <img src="media/click.gif" width="1000" height="620" loading="lazy" alt="The pointer reaches the bar, which darkens. A click brings the Herdr App window to the front and the bar disappears; back in the editor, the bar returns.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/en/click.png">
+                <img src="media/en/click.gif" width="1000" height="620" loading="lazy" alt="The pointer reaches the bar, which darkens. A click brings the Herdr App window to the front and the bar disappears; back in the editor, the bar returns.">
             </picture>
         </figure>
     </section>
@@ -89,8 +89,8 @@
         <p>Slide it along the top edge or drop it on another monitor. It remembers the spot, and goes back to the primary monitor if you unplug the other one.</p>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="media/drag.png">
-                <img src="media/drag.gif" width="1600" height="325" loading="lazy" alt="The bar is dragged to the left edge, then across to the second monitor, where it stays.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/en/drag.png">
+                <img src="media/en/drag.gif" width="1600" height="325" loading="lazy" alt="The bar is dragged to the left edge, then across to the second monitor, where it stays.">
             </picture>
         </figure>
     </section>
@@ -108,8 +108,8 @@
         </div>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="media/hide.png">
-                <img src="media/hide.gif" width="1280" height="720" loading="lazy" alt="A video window goes full screen and the bar disappears. When it leaves full screen, the bar is back.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/en/hide.png">
+                <img src="media/en/hide.gif" width="1280" height="720" loading="lazy" alt="A video window goes full screen and the bar disappears. When it leaves full screen, the bar is back.">
             </picture>
         </figure>
     </section>
@@ -117,12 +117,12 @@
     <section class="side">
         <div class="text">
             <h2>Make it yours</h2>
-            <p>Choose the monitor, the position, how opaque the background is and which counts you want to see. At full width it also covers the tabs and buttons of maximized windows.</p>
+            <p>Choose the monitor, the position, how opaque the background is and which counts you want to see. The bar speaks English and Italian: it follows your system, or you pick one. At full width it also covers the tabs and buttons of maximized windows.</p>
         </div>
         <figure data-clip>
             <picture>
-                <source media="(prefers-reduced-motion: reduce)" srcset="media/preferences.png">
-                <img src="media/preferences.gif" width="1000" height="700" loading="lazy" alt="In the preferences window the opacity slider changes the bar’s background, then the full width switch stretches the bar across the screen.">
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/en/preferences.png">
+                <img src="media/en/preferences.gif" width="1000" height="700" loading="lazy" alt="In the preferences window the opacity slider changes the bar’s background, then the full width switch stretches the bar across the screen.">
             </picture>
         </figure>
     </section>

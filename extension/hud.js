@@ -1,4 +1,5 @@
 // Unisce dati, finestre, impostazioni e barra. Vive da enable() a disable().
+import GLib from 'gi://GLib';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -7,6 +8,7 @@ import {Bar} from './bar.js';
 import {HerdrClient, HerdrPoller} from './herdrClient.js';
 import {indicators} from './model.js';
 import {chooseMonitor, fractionFor, monitorAt, place} from './placement.js';
+import {resolveLanguage, stringsFor} from './strings.js';
 import {TranscriptReader} from './transcripts.js';
 import {WindowTracker} from './windowTracker.js';
 
@@ -98,9 +100,10 @@ export class Hud {
 
     _render() {
         this._bar.setBackgroundOpacity(this._settings.get_int('opacity'));
+        const strings = stringsFor(resolveLanguage(this._settings.get_string('language'), GLib.get_language_names()));
         this._bar.setItems(this._summary
-            ? indicators(this._summary, this._settings.get_strv('indicators'))
-            : null);
+            ? indicators(this._summary, strings.indicators, this._settings.get_strv('indicators'))
+            : null, strings.unavailable);
         this._layout();
     }
 

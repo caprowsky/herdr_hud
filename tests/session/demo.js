@@ -1,4 +1,4 @@
-// Registra i fotogrammi delle GIF del sito guidando l'estensione vera con dati d'esempio. Vedi demo.sh.
+// Registra i fotogrammi delle GIF del sito guidando l'estensione vera con dati d'esempio. Vedi media.sh.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 

@@ -21,6 +21,26 @@ const UUID = 'herdr-hud@herdr.local';
 const HUD = `Main.extensionManager.lookup('${UUID}').stateObj._hud`;
 const SETTINGS = `${HUD}._settings`;
 
+// Testi attesi nella lingua del sistema.
+const LANG = GLib.getenv('SESSION_LANG');
+const TEXTS = {
+    en: {
+        counts: ['4 agents', '● 1 working', '▲ 2 waiting', '✓ 1 finished'],
+        full: ['4 agents', '● 1 working', '▲ 2 waiting · 4m', '⑂ 1 subagent', '✓ 1 finished', '⚡ 10 tok/s ▁▁▁▁▁▁▁█'],
+        spaces: ['4 agents', '1 space'],
+        one: ['1 agent'],
+        unavailable: ['data not available'],
+    },
+    it: {
+        counts: ['4 agenti', '● 1 al lavoro', '▲ 2 per te', '✓ 1 finito'],
+        full: ['4 agenti', '● 1 al lavoro', '▲ 2 per te · 4m', '⑂ 1 subagente', '✓ 1 finito', '⚡ 10 tok/s ▁▁▁▁▁▁▁█'],
+        spaces: ['4 agenti', '1 spazio'],
+        one: ['1 agente'],
+        unavailable: ['dati non disponibili'],
+    },
+};
+const TEXT = TEXTS[LANG];
+
 const reply = (...statuses) => `${JSON.stringify({spaces: [{tabs: [{
     terminals: statuses.map(status => ({terminal: 't', app: status && 'claude-code', status}))}]}]})}\n`;
 const herdr = new FakeHerdr(reply('working', 'blocked', 'blocked', 'done', null), GLib.getenv('HERDR_APP_HOME'));
@@ -158,11 +178,10 @@ test('R1, R8: compare entro 2 secondi, ma non mentre Herdr è attiva', async () 
 });
 
 test('R6: indicatori', async () => {
-    equal(await texts(), ['Herdr', '4 agenti', '● 1 al lavoro', '▲ 2 per te', '✓ 1 finito']);
+    equal(await texts(), ['Herdr', ...TEXT.counts]);
     writeTranscripts();
     await shell(`${HUD}._waits._since.forEach((_, id, map) => map.set(id, Date.now() - 250000)); 1`);
-    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', '4 agenti', '● 1 al lavoro',
-        '▲ 2 per te · 4m', '⑂ 1 subagente', '✓ 1 finito', '⚡ 10 tok/s ▁▁▁▁▁▁▁█'], 9000);
+    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', ...TEXT.full], 9000);
     await isCentered();
 });
 
@@ -175,7 +194,7 @@ test('R2, R3: 26 px sotto il pannello, senza ridurre la finestra massimizzata', 
     equal(free.y > 0, true, 'pannello in alto');
     await isCentered();
     equal(await shell(`(r => [r.y, r.height])(${win('editor')}.get_frame_rect())`), [free.y, free.height]);
-    await shot('1-massimizzata-chiara');
+    await shot('bar-idle');
 });
 
 test('R4: opacità 55%, 90% al passaggio del mouse', async () => {
@@ -184,7 +203,7 @@ test('R4: opacità 55%, 90% al passaggio del mouse', async () => {
     const {x, y} = await bar();
     await pointer(['move', x + 30, y + 13]);
     await until(`Math.round(${color} / 2.55)`, 90);
-    await shot('2-mouse-sopra');
+    await shot('bar-hover');
     await pointer(['move', 600, 700]);
     await until(`Math.round(${color} / 2.55)`, 55);
 });
@@ -295,7 +314,7 @@ test('R5: trascinamento sull\'altro monitor, posizione conservata dopo il riavvi
     const there = await bar();
     equal([there.x, there.y], [free.x + 500, free.y]);
     equal(await shell(`${SETTINGS}.get_string('monitor') !== ''`), true);
-    await shot('3-secondo-monitor');
+    await shot('second-monitor');
     await shell(`Main.extensionManager.disableExtension('${UUID}')`);
     await sleep(300);
     await shell(`Main.extensionManager.enableExtension('${UUID}')`);
@@ -337,18 +356,34 @@ test('preferenze: larghezza, opacità, indicatori', async () => {
         ${SETTINGS}.set_strv('indicators', ['agents', 'spaces'])`);
     await settle();
     equal((await bar()).width, (await area(0)).width);
-    equal(await texts(), ['Herdr', '4 agenti', '1 spazio']);
-    await shot('4-tutta-larghezza');
+    equal(await texts(), ['Herdr', ...TEXT.spaces]);
+    await shot('full-width');
     await shell(`['full-width', 'opacity', 'indicators'].forEach(k => ${SETTINGS}.reset(k))`);
     await settle();
     equal((await bar()).width < 600, true);
 });
 
+test('lingua: la scelta nelle preferenze vale subito e prevale sul sistema', async () => {
+    for (const language of ['it', 'en']) {
+        await shell(`${SETTINGS}.set_string('language', '${language}')`);
+        equal(await texts(), ['Herdr', ...TEXTS[language].counts]);
+        await isCentered();
+    }
+    await shell(`${SETTINGS}.reset('language')`);
+    equal(await texts(), ['Herdr', ...TEXT.counts]);
+});
+
 test('la finestra delle preferenze si apre', async () => {
     await shell(`Main.extensionManager.openExtensionPrefs('${UUID}', '', {})`);
     await until(`global.display.list_all_windows().some(w => w.get_title() === 'Herdr HUD')`, true, OPEN_MS);
+    await sleep(1500);                     // l'animazione di apertura
+    await shot('preferences');
+    // Con la finestra aperta, il cambio di lingua la ricostruisce.
+    await shell(`${SETTINGS}.set_string('language', '${LANG === 'en' ? 'it' : 'en'}')`);
     await settle();
-    await shot('6-preferenze');
+    await shot('preferences-switched');
+    await shell(`${SETTINGS}.reset('language')`);
+    await settle();
     await shell(`global.display.list_all_windows().find(w => w.get_title() === 'Herdr HUD').delete(global.get_current_time())`);
     await focus('editor');
     await visible(true);
@@ -357,13 +392,13 @@ test('la finestra delle preferenze si apre', async () => {
 test('dati aggiornati, poi non disponibili, poi di nuovo buoni', async () => {
     const good = herdr.reply;
     herdr.reply = reply('idle');
-    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', '1 agente']);
+    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', ...TEXT.one]);
     herdr.reply = 'rotto\n';
-    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', 'dati non disponibili']);
-    await shot('5-non-disponibili');
+    await until(`${HUD}._bar.get_children().map(l => l.text)`, ['Herdr', ...TEXT.unavailable]);
+    await shot('no-data');
     herdr.reply = null;
     await sleep(2500);
-    equal(await texts(), ['Herdr', 'dati non disponibili']);
+    equal(await texts(), ['Herdr', ...TEXT.unavailable]);
     herdr.reply = good;
     await until(`${HUD}._bar.get_children().length`, 5, 5000);
 });

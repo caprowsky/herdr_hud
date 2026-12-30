@@ -2,7 +2,7 @@
 
 **Italiano** · [English](SPECIFICHE.en.md)
 
-Stato: specifiche scritte il 29/12/2026, sviluppo in corso: vedi [PIANO.md](PIANO.md).
+Stato: specifiche scritte il 29/12/2026 e aggiornate il 30/12/2026 (0.3.0), sviluppo in corso: vedi [PIANO.md](PIANO.md).
 Soluzione scelta: **ipotesi A, estensione di GNOME Shell**.
 
 ## 1. Obiettivo
@@ -22,6 +22,7 @@ Una barra sottile e semitrasparente nella parte alta del monitor, sopra le altre
 | R7 | Un clic in qualsiasi punto apre Herdr App | Funziona con finestra coperta, minimizzata o in un altro spazio di lavoro |
 | R8 | Si nasconde quando la finestra attiva è Herdr App | Passando da Herdr a un'altra finestra la barra ricompare, e viceversa |
 | R9 | Si nasconde sul monitor con una finestra a schermo intero | Video e presentazione a schermo intero; all'uscita ricompare |
+| R10 | È in italiano e in inglese | Segue la lingua del sistema (inglese se non è una delle due); la scelta nelle preferenze prevale e vale subito |
 
 ## 3. Aspetto
 
@@ -66,7 +67,8 @@ Gli indicatori a zero si nascondono, tranne il totale. Se Herdr non risponde, la
 - **Visibilità**: la barra si vede se Herdr App è aperta, non è la finestra attiva, non c'è una finestra a schermo intero sul monitor della barra e la panoramica attività è chiusa.
 - **Overlay**: elemento disegnato dalla Shell, senza riservare spazio sullo schermo.
 - **Clic**: la Shell attiva la finestra esistente. Il HUD non avvia una seconda copia dell'app.
-- **Preferenze**: monitor, posizione orizzontale, larghezza, opacità, indicatori visibili.
+- **Preferenze**: monitor, posizione orizzontale, larghezza, opacità, lingua, indicatori visibili.
+- **Lingua**: i testi delle due lingue sono in `strings.js`. In automatico vale la prima lingua del sistema che è tradotta, altrimenti l'inglese. Anche `install.sh` segue la lingua del sistema.
 
 ## 6. Vincoli
 

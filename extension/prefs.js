@@ -1,45 +1,40 @@
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-const INDICATORS = [
-    ['agents', 'Agenti', 'Totale degli agenti aperti'],
-    ['working', 'Al lavoro', 'Stanno lavorando'],
-    ['subagents', 'Subagenti', 'Subagenti attivi, di Herdr e di Claude Code'],
-    ['blocked', 'Per te', 'Aspettano una tua risposta o autorizzazione'],
-    ['wait', 'Attesa più lunga', 'Accanto a «Per te», da un minuto in su'],
-    ['done', 'Finiti', 'Hanno finito e non li hai ancora guardati'],
-    ['tokens', 'Token al secondo', 'Claude Code: media dell\'ultimo minuto e andamento degli ultimi 4'],
-    ['idle', 'In pausa', 'Fermi, già visti'],
-    ['spaces', 'Spazi', 'Numero di spazi aperti'],
-];
+import {resolveLanguage, stringsFor} from './strings.js';
+
+const INDICATORS = ['agents', 'working', 'subagents', 'blocked', 'wait', 'done', 'tokens', 'idle', 'spaces'];
+// Ogni lingua si presenta con il proprio nome, così chi non capisce quella in uso trova la sua.
+const LANGUAGE_NAMES = [['en', 'English'], ['it', 'Italiano']];
 
 function connectedMonitors() {
     const monitors = Gdk.Display.get_default().get_monitors();
     return Array.from({length: monitors.get_n_items()}, (_, i) => monitors.get_item(i))
-        .map(monitor => ({
-            connector: monitor.get_connector(),
-            label: `${monitor.get_model() ?? 'Monitor'} (${monitor.get_connector()})`,
-        }));
+        .map(monitor => [monitor.get_connector(), `${monitor.get_model() ?? 'Monitor'} (${monitor.get_connector()})`]);
 }
 
-function monitorRow(settings) {
+/** Menu a tendina legato a una chiave di testo; `choices` sono coppie valore ed etichetta. */
+function choiceRow(settings, key, title, choices) {
+    const row = new Adw.ComboRow({
+        title,
+        model: Gtk.StringList.new(choices.map(([, label]) => label)),
+        selected: Math.max(0, choices.findIndex(([value]) => value === settings.get_string(key))),
+    });
+    row.connect('notify::selected', () => settings.set_string(key, choices[row.selected][0]));
+    return row;
+}
+
+function monitorRow(settings, text) {
     const saved = settings.get_string('monitor');
     const connected = connectedMonitors();
-    const missing = saved && !connected.some(({connector}) => connector === saved)
-        ? [{connector: saved, label: `${saved} (non collegato)`}] : [];
-    const choices = [{connector: '', label: 'Principale'}, ...connected, ...missing];
-    const row = new Adw.ComboRow({
-        title: 'Monitor',
-        model: Gtk.StringList.new(choices.map(({label}) => label)),
-        selected: choices.findIndex(({connector}) => connector === saved),
-    });
-    row.connect('notify::selected', () =>
-        settings.set_string('monitor', choices[row.selected].connector));
-    return row;
+    const missing = saved && !connected.some(([connector]) => connector === saved)
+        ? [[saved, `${saved} (${text.disconnected})`]] : [];
+    return choiceRow(settings, 'monitor', text.monitor, [['', text.primary], ...connected, ...missing]);
 }
 
 /** Cursore che mostra percentuali; `factor` converte dal valore salvato alla percentuale. */
@@ -69,7 +64,7 @@ function percentRow(settings, {key, title, subtitle, min, factor}) {
     return row;
 }
 
-function indicatorRow(settings, [key, title, subtitle]) {
+function indicatorRow(settings, key, [title, subtitle]) {
     const row = new Adw.SwitchRow({title, subtitle, active: settings.get_strv('indicators').includes(key)});
     row.connect('notify::active', () => {
         const others = settings.get_strv('indicators').filter(other => other !== key);
@@ -84,29 +79,44 @@ function group(title, rows) {
     return result;
 }
 
+function buildPage(settings) {
+    const text = stringsFor(resolveLanguage(settings.get_string('language'), GLib.get_language_names())).prefs;
+    const fullWidth = new Adw.SwitchRow({title: text.fullWidth, subtitle: text.fullWidthHelp});
+    settings.bind('full-width', fullWidth, 'active', Gio.SettingsBindFlags.DEFAULT);
+    const position = percentRow(settings, {
+        key: 'position',
+        title: text.horizontal,
+        subtitle: text.horizontalHelp,
+        min: 0,
+        factor: 100,
+    });
+    settings.bind('full-width', position, 'sensitive', Gio.SettingsBindFlags.INVERT_BOOLEAN | Gio.SettingsBindFlags.GET);
+
+    const page = new Adw.PreferencesPage();
+    page.add(group(text.position, [monitorRow(settings, text), position, fullWidth]));
+    page.add(group(text.appearance, [
+        percentRow(settings, {key: 'opacity', title: text.opacity, subtitle: '', min: 20, factor: 1}),
+        choiceRow(settings, 'language', text.language, [['', text.automatic], ...LANGUAGE_NAMES]),
+    ]));
+    page.add(group(text.indicators, INDICATORS.map(key => indicatorRow(settings, key, text.rows[key]))));
+    return page;
+}
+
 export default class HerdrHudPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
-        const fullWidth = new Adw.SwitchRow({
-            title: 'Tutta la larghezza',
-            subtitle: 'Copre anche schede e pulsanti delle finestre massimizzate',
-        });
-        settings.bind('full-width', fullWidth, 'active', Gio.SettingsBindFlags.DEFAULT);
-        const position = percentRow(settings, {
-            key: 'position',
-            title: 'Posizione orizzontale',
-            subtitle: '0% a sinistra, 100% a destra; puoi anche trascinare la barra',
-            min: 0,
-            factor: 100,
-        });
-        settings.bind('full-width', position, 'sensitive', Gio.SettingsBindFlags.INVERT_BOOLEAN | Gio.SettingsBindFlags.GET);
-
-        const page = new Adw.PreferencesPage();
-        page.add(group('Posizione', [monitorRow(settings), position, fullWidth]));
-        page.add(group('Aspetto', [
-            percentRow(settings, {key: 'opacity', title: 'Opacità dello sfondo', subtitle: '', min: 20, factor: 1}),
-        ]));
-        page.add(group('Indicatori', INDICATORS.map(indicator => indicatorRow(settings, indicator))));
+        let page = buildPage(settings);
         window.add(page);
+        // La finestra cambia lingua subito, quando il menu a tendina ha finito di chiudersi.
+        const changed = settings.connect('changed::language', () => GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            window.remove(page);
+            page = buildPage(settings);
+            window.add(page);
+            return GLib.SOURCE_REMOVE;
+        }));
+        window.connect('close-request', () => {
+            settings.disconnect(changed);
+            return false;
+        });
     }
 }

@@ -22,9 +22,15 @@ export function format(amount, currency = 'EUR') {
         currency,
     }).format(amount);
 }`;
-const AGENTS = [
+const ITALIAN = GLib.getenv('SESSION_LANG') === 'it';
+const AGENTS = ITALIAN ? [
+    ['agente 1', '● al lavoro', 'Scrivo i test di total()'],
+    ['agente 2', '▲ aspetta te', 'Posso lanciare la migrazione?  [s/n]'],
+    ['agente 3', '● al lavoro', 'Leggo le issue aperte'],
+    ['agente 4', '✓ finito', 'Tutti i controlli superati'],
+] : [
     ['agent 1', '● working', 'Writing the tests for total()'],
-    ['agent 2', '▲ waiting for you', 'May I run the migration?  [y/n]'],
+    ['agent 2', '▲ waiting', 'May I run the migration?  [y/n]'],
     ['agent 3', '● working', 'Reading the open issues'],
     ['agent 4', '✓ finished', 'All checks passed'],
 ];
@@ -66,7 +72,7 @@ function herdr() {
 
 const video = () => new Gtk.Label({label: '▶', css_classes: ['play'], hexpand: true, vexpand: true});
 
-const TITLES = {editor: ' ', herdr: 'Herdr App (stand-in)', video: 'Video'};
+const TITLES = {editor: ' ', herdr: ITALIAN ? 'Herdr App (finestra d\'esempio)' : 'Herdr App (stand-in)', video: 'Video'};
 const window = new Gtk.Window({title: TITLES[kind], default_width: 860, default_height: 500, css_classes: [kind]});
 window.set_child({editor, herdr, video}[kind]());
 const loop = new GLib.MainLoop(null, false);

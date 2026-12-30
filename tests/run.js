@@ -1,3 +1,4 @@
+import './strings.test.js';
 import './model.test.js';
 import './herdrClient.test.js';
 import './activity.test.js';

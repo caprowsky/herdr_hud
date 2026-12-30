@@ -3,6 +3,12 @@ const hud = document.querySelector('.hud');
 const part = name => hud.querySelector(`[data-part="${name}"]`);
 const DRAG_THRESHOLD = 8;
 
+// Gli stessi testi di extension/strings.js.
+const LABELS = {
+    en: {offline: 'data not available', agents: '4 agents', working: 'working', blocked: 'waiting', done: ['finished', 'finished']},
+    it: {offline: 'dati non disponibili', agents: '4 agenti', working: 'al lavoro', blocked: 'per te', done: ['finito', 'finiti']},
+}[document.documentElement.lang];
+
 const STATES = {
     working: {working: 4, blocked: 0, done: 0, rate: 47, spark: [3, 5, 4, 8, 7, 10, 13, 16]},
     blocked: {working: 2, blocked: 1, done: 1, rate: 31, spark: [5, 4, 8, 7, 10, 13, 16, 10]},
@@ -20,11 +26,11 @@ function setText(name, text) {
 function render(name) {
     clearInterval(waitTimer);
     const state = STATES[name];
-    setText('offline', state ? '' : 'dati non disponibili');
-    setText('agents', state ? '4 agenti' : '');
-    setText('working', state?.working ? `● ${state.working} al lavoro` : '');
-    setText('blocked', state?.blocked ? `▲ ${state.blocked} per te` : '');
-    setText('done', state?.done ? `✓ ${state.done} ${state.done === 1 ? 'finito' : 'finiti'}` : '');
+    setText('offline', state ? '' : LABELS.offline);
+    setText('agents', state ? LABELS.agents : '');
+    setText('working', state?.working ? `● ${state.working} ${LABELS.working}` : '');
+    setText('blocked', state?.blocked ? `▲ ${state.blocked} ${LABELS.blocked}` : '');
+    setText('done', state?.done ? `✓ ${state.done} ${LABELS.done[state.done === 1 ? 0 : 1]}` : '');
     part('tokens').hidden = !state;
     if (state) {
         part('rate').textContent = `⚡ ${state.rate} tok/s`;
@@ -39,7 +45,7 @@ function render(name) {
         let minutes = 0;
         waitTimer = setInterval(() => {
             minutes += 1;
-            setText('blocked', `▲ 1 per te · ${minutes}m`);
+            setText('blocked', `▲ 1 ${LABELS.blocked} · ${minutes}m`);
             if (minutes === 4)
                 clearInterval(waitTimer);
         }, 1500);

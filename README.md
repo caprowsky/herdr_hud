@@ -2,19 +2,19 @@
 
 **Italiano** · [English](README.en.md) · [Sito](https://caprowsky.github.io/herdr_hud/it/)
 
-<img src="docs/img/banner.png" alt="Herdr HUD: gli agenti di Herdr, a colpo d'occhio, sopra ogni finestra" width="100%">
+<img src="docs/img/it/banner.png" alt="Herdr HUD: gli agenti di Herdr, a colpo d'occhio, sopra ogni finestra" width="100%">
 
 # Herdr HUD
 
 **Una barra sottile per GNOME Shell che dice come stanno gli agenti di Herdr App e se qualcuno aspetta te.**
 
-![Versione 0.2.0](https://img.shields.io/badge/versione-0.2.0-b0455f?style=flat-square)
+![Versione 0.3.0](https://img.shields.io/badge/versione-0.3.0-b0455f?style=flat-square)
 [![Licenza MIT](https://img.shields.io/badge/licenza-MIT-blue?style=flat-square)](LICENSE)
 ![GNOME Shell 50](https://img.shields.io/badge/GNOME%20Shell-50-4a86cf?style=flat-square&logo=gnome&logoColor=white)
 ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-e95420?style=flat-square&logo=ubuntu&logoColor=white)
 ![Wayland](https://img.shields.io/badge/sessione-Wayland-ffbc00?style=flat-square&logo=wayland&logoColor=white)
 ![JavaScript con GJS](https://img.shields.io/badge/JavaScript-GJS-f7df1e?style=flat-square&logo=javascript&logoColor=black)
-![Test: 45 sui moduli, 22 in sessione](https://img.shields.io/badge/test-45%20moduli%20%2B%2022%20sessione-2ea44f?style=flat-square)
+![Test: 49 sui moduli, 23 in sessione](https://img.shields.io/badge/test-49%20moduli%20%2B%2023%20sessione-2ea44f?style=flat-square)
 ![Copertura minima 80%](https://img.shields.io/badge/copertura%20minima-80%25-2ea44f?style=flat-square)
 
 [Che cosa mostra](#che-cosa-mostra) ·
@@ -30,23 +30,24 @@
 Quando più agenti lavorano insieme, il tempo si perde sugli agenti fermi ad aspettare una risposta. Herdr HUD tiene i conteggi in alto sullo schermo mentre lavori in un'altra finestra: se un agente ha bisogno di te, l'indicatore diventa ambra. **Un clic sulla barra apre Herdr App.**
 
 <p align="center">
-<img src="docs/img/barra-riposo.png" alt="Barra semitrasparente sopra una finestra massimizzata" width="700"><br>
+<img src="docs/img/it/bar-idle.png" alt="Barra semitrasparente sopra una finestra massimizzata" width="700"><br>
 <sub><b>A riposo</b>: sfondo al 55%, la finestra sotto si intravede</sub>
 </p>
 <p align="center">
-<img src="docs/img/barra-mouse.png" alt="Barra quasi opaca al passaggio del mouse" width="700"><br>
+<img src="docs/img/it/bar-hover.png" alt="Barra quasi opaca al passaggio del mouse" width="700"><br>
 <sub><b>Con il mouse sopra</b>: sfondo al 90%</sub>
 </p>
 
-<p align="center"><img src="docs/media/click.gif" alt="Un clic sulla barra apre Herdr App; tornando all'editor la barra ricompare" width="700"></p>
+<p align="center"><img src="docs/media/it/click.gif" alt="Un clic sulla barra apre Herdr App; tornando all'editor la barra ricompare" width="700"></p>
 
 - **Non sposta niente.** È alta 26 px, sta sopra le finestre e non ne cambia la dimensione.
 - **Sparisce quando non serve**: mentre usi Herdr, a schermo intero, nella panoramica attività.
 - **Va dove vuoi.** Si trascina in orizzontale e su un altro monitor, e ricorda la posizione.
+- **Parla italiano e inglese.** Segue la lingua del sistema, oppure scegli tu nelle preferenze.
 - **Legge soltanto.** Non invia comandi agli agenti, non modifica i file di Herdr e non usa la rete.
 
 > [!NOTE]
-> **Stato del progetto.** Le funzioni della 0.2.0 sono complete e provate in una GNOME Shell isolata. Il [piano](docs/PIANO.md) tiene ancora aperta la fase 5: installazione e prova nella sessione vera.
+> **Stato del progetto.** Le funzioni della 0.3.0 sono complete e provate in una GNOME Shell isolata. Il [piano](docs/PIANO.md) tiene ancora aperta la fase 5: installazione e prova nella sessione vera.
 
 ## Che cosa mostra
 
@@ -65,7 +66,7 @@ Gli indicatori a zero si nascondono, tranne il totale. Ogni stato ha un simbolo 
 
 Se Herdr non risponde, la barra lo dice e non lascia a schermo numeri vecchi:
 
-<p align="center"><img src="docs/img/dati-non-disponibili.png" alt="La barra con il messaggio «dati non disponibili»" width="620"></p>
+<p align="center"><img src="docs/img/it/no-data.png" alt="La barra con il messaggio «dati non disponibili»" width="620"></p>
 
 ## Installazione
 
@@ -104,7 +105,7 @@ gnome-extensions prefs herdr-hud@herdr.local
 
 <table>
 <tr>
-<td width="46%"><img src="docs/img/preferenze.png" alt="Finestra delle preferenze di Herdr HUD"></td>
+<td width="46%"><img src="docs/img/it/preferences.png" alt="Finestra delle preferenze di Herdr HUD"></td>
 <td valign="top">
 
 | Opzione | Valori | Iniziale |
@@ -113,7 +114,10 @@ gnome-extensions prefs herdr-hud@herdr.local
 | Posizione orizzontale | 0–100% | 50% |
 | Tutta la larghezza | sì / no | no |
 | Opacità dello sfondo | 20–100% | 55% |
+| Lingua | automatica, English o Italiano | automatica |
 | Indicatori | uno per uno | vedi [sopra](#che-cosa-mostra) |
+
+La barra e questa finestra sono **in italiano e in inglese**. In automatico seguono la lingua del sistema, e usano l'inglese se non è tra queste due. La scelta vale subito.
 
 Monitor e posizione si cambiano anche trascinando la barra. Il trascinamento parte dopo 8 px, così non si confonde con il clic. Se il monitor scelto è scollegato, la barra torna sul principale.
 
@@ -123,11 +127,11 @@ Monitor e posizione si cambiano anche trascinando la barra. Il trascinamento par
 
 **Sul secondo monitor**, dopo il trascinamento:
 
-<img src="docs/img/secondo-monitor.png" alt="Due monitor: la barra è in alto su quello di destra" width="100%">
+<img src="docs/img/it/second-monitor.png" alt="Due monitor: la barra è in alto su quello di destra" width="100%">
 
 **A tutta larghezza**, con i soli indicatori «Agenti» e «Spazi». In questa forma copre anche schede e pulsanti delle finestre massimizzate:
 
-<img src="docs/img/tutta-larghezza.png" alt="La barra occupa tutta la larghezza del monitor" width="100%">
+<img src="docs/img/it/full-width.png" alt="La barra occupa tutta la larghezza del monitor" width="100%">
 
 ## Come funziona
 
@@ -243,25 +247,28 @@ herdr_hud/
 │   ├── transcripts.js  lettura dei transcript di Claude Code
 │   ├── windowTracker.js  finestre di Herdr App
 │   ├── model.js · activity.js · placement.js   calcoli, senza GNOME
+│   ├── strings.js      testi in inglese e in italiano
 │   ├── prefs.js        finestra delle preferenze
 │   └── schemas/        chiavi di GSettings
 ├── tests/              test dei moduli
 │   └── session/        prova dei requisiti in una GNOME Shell isolata
 ├── docs/               sito (GitHub Pages), specifiche, piano e immagini
 ├── install.sh          installazione e rimozione
+├── pack.sh             zip per release ed extensions.gnome.org
 └── LICENSE             licenza MIT
 ```
 
 ### Test
 
 ```bash
-tests/run.sh                                  # 45 test dei moduli e copertura (minimo 80%)
-tests/session/run.sh /tmp/shots               # 22 prove in una GNOME Shell headless, con screenshot
+tests/run.sh                                  # 49 test dei moduli e copertura (minimo 80%)
+tests/session/run.sh /tmp/shots               # 23 prove in una GNOME Shell headless in inglese, con screenshot
+SESSION_LANG=it tests/session/run.sh /tmp/shots   # le stesse, in italiano
 DASH_TO_PANEL=1 tests/session/run.sh /tmp/shots   # le stesse, insieme a dash-to-panel
-tests/session/demo.sh                         # registra le GIF del sito in docs/media (serve ffmpeg)
+tests/session/media.sh                        # rifà schermate e GIF nelle due lingue (ffmpeg e ImageMagick)
 ```
 
-La prova di sessione usa HOME, bus e socket propri, due monitor virtuali e finestre finte: **non tocca il desktop in uso**. Verifica i requisiti R1–R9 delle specifiche e dieci cicli di attivazione e disattivazione. Le due varianti vanno lanciate una dopo l'altra.
+La prova di sessione usa HOME, bus e socket propri, due monitor virtuali e finestre finte: **non tocca il desktop in uso**. Verifica i requisiti R1–R10 delle specifiche e dieci cicli di attivazione e disattivazione. Le due varianti vanno lanciate una dopo l'altra.
 
 Le schermate e le GIF di questa pagina vengono da lì, quindi i dati sono finti; solo il banner in testa è un'illustrazione.
 
