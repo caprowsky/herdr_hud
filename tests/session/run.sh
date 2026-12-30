@@ -46,7 +46,7 @@ fi
 export ENABLED="[$enabled]"
 
 status=0
-timeout 90 dbus-run-session -- bash -c '
+timeout "${LIMIT:-90}" dbus-run-session -- bash -c '
     gsettings set org.gnome.shell enabled-extensions "$ENABLED"
     gsettings set org.gnome.shell welcome-dialog-last-shown-version "999"
     if [[ -n "${DASH_TO_PANEL:-}" ]]; then
@@ -57,9 +57,9 @@ timeout 90 dbus-run-session -- bash -c '
         set_d2p extension-version "$(sed -n "s/.*\"version\": *\([0-9]*\).*/\1/p" "$d2p/metadata.json")"
     fi
     gnome-shell --headless --no-x11 --wayland-display hud-test \
-        --virtual-monitor 1920x1080 --virtual-monitor 1600x900 >"$1/shell.log" 2>&1 &
+        --virtual-monitor "${MONITOR_1:-1920x1080}" --virtual-monitor "${MONITOR_2:-1600x900}" >"$1/shell.log" 2>&1 &
     shell=$!
-    WAYLAND_DISPLAY=hud-test GDK_BACKEND=wayland gjs -m "$ROOT/tests/session/scenario.js"
+    WAYLAND_DISPLAY=hud-test GDK_BACKEND=wayland gjs -m "$ROOT/tests/session/${SCENARIO:-scenario.js}"
     code=$?
     kill $shell; wait $shell 2>/dev/null
     exit $code' _ "$work" || status=$?

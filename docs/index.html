@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Herdr HUD: see which agent is waiting for you</title>
+    <meta name="description" content="A thin bar for GNOME Shell that shows how your Herdr App agents are doing and whether any of them is waiting for you.">
+    <link rel="canonical" href="https://caprowsky.github.io/herdr_hud/">
+    <link rel="alternate" hreflang="en" href="https://caprowsky.github.io/herdr_hud/">
+    <link rel="alternate" hreflang="it" href="https://caprowsky.github.io/herdr_hud/it/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Herdr HUD: see which agent is waiting for you">
+    <meta property="og:description" content="A thin bar for GNOME Shell that shows how your Herdr App agents are doing and whether any of them is waiting for you.">
+    <meta property="og:image" content="https://caprowsky.github.io/herdr_hud/img/banner.en.png">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+</head>
+<body data-play="Play" data-pause="Pause" data-copy="Copy" data-copied="Copied" data-copy-failed="Select and copy">
+    <nav class="panel dark" aria-label="Main">
+        <a class="home" href="#top">Herdr HUD</a>
+        <a href="#install">Install</a>
+        <a href="it/" lang="it" hreflang="it">Italiano</a>
+        <a href="https://github.com/caprowsky/herdr_hud">GitHub</a>
+    </nav>
+    <button class="hud" type="button" title="Drag me sideways, or click to see what opens">
+        <b>Herdr</b>
+        <span data-part="offline" class="off" lang="it" hidden></span>
+        <span data-part="agents" class="extra" lang="it">4 agenti</span>
+        <span data-part="working" lang="it">● 2 al lavoro</span>
+        <span data-part="blocked" class="waiting" lang="it">▲ 1 per te</span>
+        <span data-part="done" lang="it">✓ 1 finito</span>
+        <span data-part="tokens" class="tokens extra"><span data-part="rate">⚡ 31 tok/s</span><span data-part="spark" class="spark" aria-hidden="true"></span></span>
+    </button>
+
+    <main id="top">
+    <header class="hero dark">
+        <div>
+            <h1>See which agent is waiting for you</h1>
+            <p class="lead">Herdr HUD is a thin bar for GNOME Shell. It stays above your windows and shows how your Herdr App agents are doing, so you can keep working until one of them needs an answer.</p>
+            <p class="get"><a class="main" href="#install">Install it</a> <a href="https://github.com/caprowsky/herdr_hud">Read the code on GitHub</a></p>
+        </div>
+        <fieldset class="try">
+            <legend>Try the bar above</legend>
+            <label><input type="radio" name="state" value="working" data-note="Nothing needs you. The green line is the pace of the tokens Claude Code has produced in the last 4 minutes."> All four agents are working</label>
+            <label><input type="radio" name="state" value="blocked" data-note="“Per te” means “for you”. It turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half." checked> One agent needs an answer</label>
+            <label><input type="radio" name="state" value="done" data-note="“Finiti” counts the agents that finished and that you haven’t looked at yet."> All four have finished</label>
+            <label><input type="radio" name="state" value="offline" data-note="The bar says “data not available” instead of leaving old numbers on screen."> Herdr stops responding</label>
+            <p aria-live="polite">“Per te” means “for you”. It turns amber, and after a minute it also shows how long the agent has been waiting. Here a minute lasts a second and a half.</p>
+        </fieldset>
+    </header>
+
+    <section class="wide">
+        <h2>One line to read</h2>
+        <p>Counts at zero disappear, so the bar only gets longer when there is something to say. The labels are in Italian, the only language the extension speaks for now.</p>
+        <figure data-clip>
+            <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/status.png">
+                <img src="media/status.gif" width="860" height="300" alt="The bar as things change: four agents working, then a subagent, then one finished, then one waiting in amber with the wait rising to four minutes.">
+            </picture>
+        </figure>
+        <dl class="legend">
+            <div><dt><span lang="it">4 agenti</span></dt><dd>Agents open in Herdr</dd></div>
+            <div><dt><span lang="it">● 2 al lavoro</span></dt><dd>Working</dd></div>
+            <div class="is-waiting"><dt><span lang="it">▲ 1 per te · 4m</span></dt><dd>Waiting for your answer or permission, with the longest wait</dd></div>
+            <div><dt><span lang="it">⑂ 1 subagente</span></dt><dd>Subagents at work, from Herdr and Claude Code</dd></div>
+            <div><dt><span lang="it">✓ 1 finito</span></dt><dd>Finished, and you haven’t looked yet</dd></div>
+            <div><dt><span lang="it">⚡ 47 tok/s</span></dt><dd>Claude Code tokens: average of the last minute and trend of the last 4</dd></div>
+            <div><dt><span lang="it">‖ 1 in pausa</span></dt><dd>Idle, already seen. Off until you turn it on</dd></div>
+            <div><dt><span lang="it">1 spazio</span></dt><dd>Spaces open in Herdr. Off until you turn it on</dd></div>
+        </dl>
+    </section>
+
+    <section id="open" class="side">
+        <div class="text">
+            <h2>Click it and Herdr App opens</h2>
+            <p>It works when Herdr is covered, minimized or on another workspace. While you use Herdr the bar steps aside, and it comes back when you switch to another window.</p>
+        </div>
+        <figure data-clip>
+            <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/click.png">
+                <img src="media/click.gif" width="1000" height="620" loading="lazy" alt="The pointer reaches the bar, which darkens. A click brings the Herdr App window to the front and the bar disappears; back in the editor, the bar returns.">
+            </picture>
+        </figure>
+    </section>
+
+    <section class="wide">
+        <h2>Drag it where it bothers you least</h2>
+        <p>Slide it along the top edge or drop it on another monitor. It remembers the spot, and goes back to the primary monitor if you unplug the other one.</p>
+        <figure data-clip>
+            <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/drag.png">
+                <img src="media/drag.gif" width="1600" height="325" loading="lazy" alt="The bar is dragged to the left edge, then across to the second monitor, where it stays.">
+            </picture>
+        </figure>
+    </section>
+
+    <section class="side flip">
+        <div class="text">
+            <h2>It knows when to disappear</h2>
+            <p>The bar covers 26 pixels and never resizes your windows. It hides:</p>
+            <ul>
+                <li>while Herdr App is the active window</li>
+                <li>on a monitor with something in full screen</li>
+                <li>in the Activities overview</li>
+                <li>when you close Herdr App</li>
+            </ul>
+        </div>
+        <figure data-clip>
+            <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/hide.png">
+                <img src="media/hide.gif" width="1280" height="720" loading="lazy" alt="A video window goes full screen and the bar disappears. When it leaves full screen, the bar is back.">
+            </picture>
+        </figure>
+    </section>
+
+    <section class="side">
+        <div class="text">
+            <h2>Make it yours</h2>
+            <p>Choose the monitor, the position, how opaque the background is and which counts you want to see. At full width it also covers the tabs and buttons of maximized windows.</p>
+        </div>
+        <figure data-clip>
+            <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="media/preferences.png">
+                <img src="media/preferences.gif" width="1000" height="700" loading="lazy" alt="In the preferences window the opacity slider changes the bar’s background, then the full width switch stretches the bar across the screen.">
+            </picture>
+        </figure>
+    </section>
+
+    <section>
+        <h2>It reads, and nothing else</h2>
+        <p>The bar asks Herdr App for its status through a local socket every 2 seconds. For tokens and subagents it reads times, identifiers and token counts from Claude Code’s transcripts, and never keeps or logs the text of your conversations.</p>
+        <p>It sends no commands to your agents, changes none of Herdr’s files and doesn’t use the network.</p>
+    </section>
+
+    <section id="install" class="dark">
+        <h2>Install it</h2>
+        <p>You need GNOME Shell 50 on Wayland and Herdr App. It is tested on Ubuntu 26.04.</p>
+        <div class="install">
+            <div>
+                <h3>From the zip</h3>
+                <div class="code"><pre><code>gnome-extensions install --force herdr-hud@herdr.local.shell-extension.zip</code></pre></div>
+                <p><a href="https://github.com/caprowsky/herdr_hud/releases/latest">Download the latest release</a> and run the command above in the same folder. Log out and back in, then turn it on:</p>
+                <div class="code"><pre><code>gnome-extensions enable herdr-hud@herdr.local</code></pre></div>
+            </div>
+            <div>
+                <h3>From the source</h3>
+                <div class="code"><pre><code>git clone https://github.com/caprowsky/herdr_hud.git
+cd herdr_hud
+./install.sh</code></pre></div>
+                <p>The script also turns the extension on. Log out and back in to load it: on Wayland the Shell can’t restart.</p>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+        <p>The recordings show the real extension in an isolated GNOME session, with sample data. The editor, video and Herdr App windows in them are stand-ins.</p>
+        <p>Herdr HUD is free software under the <a href="https://github.com/caprowsky/herdr_hud/blob/main/LICENSE">MIT license</a>. Found a problem? <a href="https://github.com/caprowsky/herdr_hud/issues">Open an issue</a>. Typeface: Strip Sans, a <a href="assets/strip-sans-LICENSE.txt">renamed subset of Ubuntu Sans</a>.</p>
+    </footer>
+</body>
+</html>

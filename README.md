@@ -1,6 +1,6 @@
 <div align="center">
 
-**Italiano** · [English](README.en.md)
+**Italiano** · [English](README.en.md) · [Sito](https://caprowsky.github.io/herdr_hud/it/)
 
 <img src="docs/img/banner.png" alt="Herdr HUD: gli agenti di Herdr, a colpo d'occhio, sopra ogni finestra" width="100%">
 
@@ -37,6 +37,8 @@ Quando più agenti lavorano insieme, il tempo si perde sugli agenti fermi ad asp
 <img src="docs/img/barra-mouse.png" alt="Barra quasi opaca al passaggio del mouse" width="700"><br>
 <sub><b>Con il mouse sopra</b>: sfondo al 90%</sub>
 </p>
+
+<p align="center"><img src="docs/media/click.gif" alt="Un clic sulla barra apre Herdr App; tornando all'editor la barra ricompare" width="700"></p>
 
 - **Non sposta niente.** È alta 26 px, sta sopra le finestre e non ne cambia la dimensione.
 - **Sparisce quando non serve**: mentre usi Herdr, a schermo intero, nella panoramica attività.
@@ -245,7 +247,7 @@ herdr_hud/
 │   └── schemas/        chiavi di GSettings
 ├── tests/              test dei moduli
 │   └── session/        prova dei requisiti in una GNOME Shell isolata
-├── docs/               specifiche, piano e immagini
+├── docs/               sito (GitHub Pages), specifiche, piano e immagini
 ├── install.sh          installazione e rimozione
 └── LICENSE             licenza MIT
 ```
@@ -256,11 +258,12 @@ herdr_hud/
 tests/run.sh                                  # 45 test dei moduli e copertura (minimo 80%)
 tests/session/run.sh /tmp/shots               # 22 prove in una GNOME Shell headless, con screenshot
 DASH_TO_PANEL=1 tests/session/run.sh /tmp/shots   # le stesse, insieme a dash-to-panel
+tests/session/demo.sh                         # registra le GIF del sito in docs/media (serve ffmpeg)
 ```
 
 La prova di sessione usa HOME, bus e socket propri, due monitor virtuali e finestre finte: **non tocca il desktop in uso**. Verifica i requisiti R1–R9 delle specifiche e dieci cicli di attivazione e disattivazione. Le due varianti vanno lanciate una dopo l'altra.
 
-Le schermate di questa pagina vengono da lì, quindi i dati sono finti; solo il banner in testa è un'illustrazione.
+Le schermate e le GIF di questa pagina vengono da lì, quindi i dati sono finti; solo il banner in testa è un'illustrazione.
 
 ### Se qualcosa non va
 
