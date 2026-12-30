@@ -9,6 +9,7 @@
 **Una barra sottile per GNOME Shell che dice come stanno gli agenti di Herdr App e se qualcuno aspetta te.**
 
 ![Versione 0.2.0](https://img.shields.io/badge/versione-0.2.0-b0455f?style=flat-square)
+[![Licenza MIT](https://img.shields.io/badge/licenza-MIT-blue?style=flat-square)](LICENSE)
 ![GNOME Shell 50](https://img.shields.io/badge/GNOME%20Shell-50-4a86cf?style=flat-square&logo=gnome&logoColor=white)
 ![Ubuntu 26.04](https://img.shields.io/badge/Ubuntu-26.04-e95420?style=flat-square&logo=ubuntu&logoColor=white)
 ![Wayland](https://img.shields.io/badge/sessione-Wayland-ffbc00?style=flat-square&logo=wayland&logoColor=white)
@@ -235,7 +236,8 @@ herdr_hud/
 ├── tests/              test dei moduli
 │   └── session/        prova dei requisiti in una GNOME Shell isolata
 ├── docs/               specifiche, piano e immagini
-└── install.sh          installazione e rimozione
+├── install.sh          installazione e rimozione
+└── LICENSE             licenza MIT
 ```
 
 ### Test
@@ -269,4 +271,4 @@ Le due lingue vanno aggiornate insieme. Se differiscono, vale la versione italia
 
 ## Licenza
 
-Il repository non contiene ancora una licenza.
+Distribuito con licenza [MIT](LICENSE).
